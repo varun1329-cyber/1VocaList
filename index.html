@@ -28,9 +28,9 @@ ASSETS (same directory)
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-    <meta name="description" content="1VocaList: a fast, private list manager for iPhone and iPad with continuous voice entry, smart duplicate protection, and iCloud sharing.">
+    <meta name="description" content="1VocaList is a focused iPhone checklist for iOS 26+, with smart item entry, optional hands-free voice, priority reminders, and local storage.">
     <meta name="author" content="Varun Patel">
-    <title>1VocaList — Features, Technology &amp; Privacy Policy</title>
+    <title>1VocaList — A Focused iPhone Checklist</title>
     <link rel="icon" href="./18.png" type="image/png">
     <style>
         /* ====================================================================
@@ -789,31 +789,25 @@ ASSETS (same directory)
         }
 
         /* Semantic iOS Icon Palettes (Light & Dark) */
-        .feature-icon--lists { --feature-color: #007aff; --feature-bg: rgba(0, 122, 255, 0.12); }
         .feature-icon--entry { --feature-color: #5856d6; --feature-bg: rgba(88, 86, 214, 0.12); }
         .feature-icon--voice { --feature-color: #af52de; --feature-bg: rgba(175, 82, 222, 0.12); }
-        .feature-icon--review { --feature-color: #ff2d55; --feature-bg: rgba(255, 45, 85, 0.12); }
-        .feature-icon--cloud { --feature-color: #32ade6; --feature-bg: rgba(50, 173, 230, 0.14); }
-        .feature-icon--sharing { --feature-color: #00c7be; --feature-bg: rgba(0, 199, 190, 0.14); }
+        .feature-icon--priority { --feature-color: #ff9500; --feature-bg: rgba(255, 149, 0, 0.14); }
+        .feature-icon--reminders { --feature-color: #ff3b30; --feature-bg: rgba(255, 59, 48, 0.12); }
         .feature-icon--progress { --feature-color: #34c759; --feature-bg: rgba(52, 199, 89, 0.14); }
         .feature-icon--cleanup { --feature-color: #ff9500; --feature-bg: rgba(255, 149, 0, 0.14); }
 
         @media (prefers-color-scheme: dark) {
-            :root:not([data-appearance="light"]) .feature-icon--lists { --feature-color: #0a84ff; --feature-bg: rgba(10, 132, 255, 0.16); }
             :root:not([data-appearance="light"]) .feature-icon--entry { --feature-color: #5e5ce6; --feature-bg: rgba(94, 92, 230, 0.18); }
             :root:not([data-appearance="light"]) .feature-icon--voice { --feature-color: #bf5af2; --feature-bg: rgba(191, 90, 242, 0.18); }
-            :root:not([data-appearance="light"]) .feature-icon--review { --feature-color: #ff375f; --feature-bg: rgba(255, 55, 95, 0.18); }
-            :root:not([data-appearance="light"]) .feature-icon--cloud { --feature-color: #64d2ff; --feature-bg: rgba(100, 210, 255, 0.16); }
-            :root:not([data-appearance="light"]) .feature-icon--sharing { --feature-color: #66d4cf; --feature-bg: rgba(102, 212, 207, 0.16); }
+            :root:not([data-appearance="light"]) .feature-icon--priority { --feature-color: #ff9f0a; --feature-bg: rgba(255, 159, 10, 0.16); }
+            :root:not([data-appearance="light"]) .feature-icon--reminders { --feature-color: #ff453a; --feature-bg: rgba(255, 69, 58, 0.16); }
             :root:not([data-appearance="light"]) .feature-icon--progress { --feature-color: #30d158; --feature-bg: rgba(48, 209, 88, 0.16); }
             :root:not([data-appearance="light"]) .feature-icon--cleanup { --feature-color: #ff9f0a; --feature-bg: rgba(255, 159, 10, 0.16); }
         }
-        :root[data-appearance="dark"] .feature-icon--lists { --feature-color: #0a84ff; --feature-bg: rgba(10, 132, 255, 0.16); }
         :root[data-appearance="dark"] .feature-icon--entry { --feature-color: #5e5ce6; --feature-bg: rgba(94, 92, 230, 0.18); }
         :root[data-appearance="dark"] .feature-icon--voice { --feature-color: #bf5af2; --feature-bg: rgba(191, 90, 242, 0.18); }
-        :root[data-appearance="dark"] .feature-icon--review { --feature-color: #ff375f; --feature-bg: rgba(255, 55, 95, 0.18); }
-        :root[data-appearance="dark"] .feature-icon--cloud { --feature-color: #64d2ff; --feature-bg: rgba(100, 210, 255, 0.16); }
-        :root[data-appearance="dark"] .feature-icon--sharing { --feature-color: #66d4cf; --feature-bg: rgba(102, 212, 207, 0.16); }
+        :root[data-appearance="dark"] .feature-icon--priority { --feature-color: #ff9f0a; --feature-bg: rgba(255, 159, 10, 0.16); }
+        :root[data-appearance="dark"] .feature-icon--reminders { --feature-color: #ff453a; --feature-bg: rgba(255, 69, 58, 0.16); }
         :root[data-appearance="dark"] .feature-icon--progress { --feature-color: #30d158; --feature-bg: rgba(48, 209, 88, 0.16); }
         :root[data-appearance="dark"] .feature-icon--cleanup { --feature-color: #ff9f0a; --feature-bg: rgba(255, 159, 10, 0.16); }
 
@@ -942,6 +936,10 @@ ASSETS (same directory)
             max-width: 52rem;
             counter-reset: p-count;
         }
+        .privacy .bullets {
+            margin-block-start: 0.5rem;
+            max-width: 52rem;
+        }
         .privacy li {
             position: relative;
             padding-inline-start: 1.45rem;
@@ -955,6 +953,11 @@ ASSETS (same directory)
             color: var(--accent);
             font-weight: 650;
             font-size: 0.84rem;
+        }
+        .privacy .bullets li::before {
+            content: "\2022";
+            color: var(--text-secondary);
+            font-size: 1rem;
         }
         .privacy a {
             color: var(--accent);
@@ -1212,6 +1215,7 @@ ASSETS (same directory)
                     <a href="#screens">Screens</a>
                     <a href="#built-with">Built With</a>
                     <a href="#privacy-policy">Privacy</a>
+                    <a href="#terms-of-use">Terms</a>
                 </nav>
 
                 <!-- Light / Dark appearance switcher -->
@@ -1229,14 +1233,13 @@ ASSETS (same directory)
             <section class="hero" aria-labelledby="heroTitle">
                 <div class="hero-copy">
                     <p class="eyebrow">1VocaList &middot; Version 1.0 (Build 1.0)</p>
-                    <h1 id="heroTitle">Create Lists <span>with Voice.</span></h1>
-                    <p class="lead">A fast, private list manager for iPhone and iPad with continuous voice entry, smart duplicate protection, and iCloud sharing.</p>
-                    <p class="tagline">One focused checklist. Zero clutter.</p>
+                    <h1 id="heroTitle">One focused checklist. <span>Zero clutter.</span></h1>
+                    <p class="lead">1VocaList is built for fast, smart item entry, with hands-free voice when you want it. One focused checklist, zero setup. Your list stays on this iPhone.</p>
 
                     <ul class="chips" aria-label="Highlights">
-                        <li><span class="dot" aria-hidden="true"></span>Private iCloud Sync</li>
-                        <li><span class="dot dot-green" aria-hidden="true"></span>iPhone &amp; iPad</li>
-                        <li><span class="dot dot-orange" aria-hidden="true"></span>No Ads, Analytics or Tracking</li>
+                        <li><span class="dot" aria-hidden="true"></span>One focused list</li>
+                        <li><span class="dot dot-green" aria-hidden="true"></span>iPhone &middot; iOS 26+</li>
+                        <li><span class="dot dot-orange" aria-hidden="true"></span>No account or server</li>
                     </ul>
 
                     <div class="hero-actions">
@@ -1247,7 +1250,7 @@ ASSETS (same directory)
                             </picture>
                         </a>
                     </div>
-                    <p class="release-note">App is live and available on the App Store &middot; iOS / iPadOS 16.0 or later &middot; Version 1.0 (Build 1.0)</p>
+                    <p class="release-note">Available on the App Store for iPhone &middot; iOS 26.0 or later &middot; Version 1.0 (Build 1.0)</p>
                 </div>
 
                 <div class="hero-visual">
@@ -1256,7 +1259,7 @@ ASSETS (same directory)
                             <img src="./vocalistimage.png" alt="Screenshot of the 1VocaList app" fetchpriority="high" decoding="async">
                         </div>
                     </div>
-                    <p class="art-caption">1VocaList combines continuous hands-free voice entry with live progress tracking and private iCloud sync.</p>
+                    <p class="art-caption">Add items by typing or voice, set priorities, and see checklist progress at a glance.</p>
                 </div>
             </section>
 
@@ -1264,9 +1267,9 @@ ASSETS (same directory)
             <section class="section" aria-label="Release facts">
                 <ul class="stats">
                     <li class="stat"><strong>1.0</strong><span>Version (Build 1.0)</span></li>
-                    <li class="stat"><strong>iOS 16+</strong><span>iPhone and iPad</span></li>
-                    <li class="stat"><strong>0</strong><span>Accounts or Trackers</span></li>
-                    <li class="stat"><strong>iCloud</strong><span>Private CloudKit Sync</span></li>
+                    <li class="stat"><strong>iOS 26+</strong><span>iPhone only</span></li>
+                    <li class="stat"><strong>1</strong><span>Focused list</span></li>
+                    <li class="stat"><strong>Local</strong><span>JSON data storage</span></li>
                 </ul>
             </section>
 
@@ -1274,32 +1277,12 @@ ASSETS (same directory)
             <section class="section" id="features" aria-labelledby="featuresTitle">
                 <div class="section-head">
                     <p class="eyebrow">Core Features</p>
-                    <h2 id="featuresTitle">Speak your list. <span>Check it off together.</span></h2>
-                    <p>Every feature is built around native iOS speed, hands-free voice capture, and automatic duplicate protection.</p>
+                    <h2 id="featuresTitle">Add with ease. <span>Stay on track.</span></h2>
+                    <p>One focused checklist with smart text entry, optional hands-free voice, priority reminders, and clear progress.</p>
                     <p class="tap-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 014 0v6M13 11V9a2 2 0 014 0v2M17 11v-1a2 2 0 014 0v5a7 7 0 01-7 7h-1.5a7 7 0 01-5.6-2.8L4 15a2 2 0 013-2.5l2 2"/></svg><span>Tap any card below to find out more about it.</span></p>
                 </div>
 
                 <div class="feature-grid">
-                    <!-- Unlimited Lists -->
-                    <article class="feature">
-                        <span class="feature-icon feature-icon--lists" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" focusable="false">
-                                <path d="m3 5 1 1 2-2"/>
-                                <path d="M9 5h11"/>
-                                <path d="m3 11 1 1 2-2"/>
-                                <path d="M9 11h7"/>
-                                <path d="m3 17 1 1 2-2"/>
-                                <path d="M9 17h3"/>
-                                <path d="M18 15v6"/>
-                                <path d="M15 18h6"/>
-                            </svg>
-                        </span>
-                        <div>
-                            <h3>Unlimited Lists</h3>
-                            <p>Create as many lists as you like: groceries, errands, tasks, travel, books to read. The home screen shows every list, newest first, with a status chip (<strong>Empty</strong>, <strong>Active</strong>, or <strong>Completed</strong>) and a <strong>completed/total</strong> count. Quick-start names make new lists effortless, and a swipe deletes one with confirmation.</p>
-                        </div>
-                    </article>
-
                     <!-- Smart Item Entry -->
                     <article class="feature">
                         <span class="feature-icon feature-icon--entry" aria-hidden="true">
@@ -1309,12 +1292,12 @@ ASSETS (same directory)
                             </svg>
                         </span>
                         <div>
-                            <h3>Smart Item Entry</h3>
-                            <p>Type and press Done to add items. Text is title-cased as you type (<strong>olive oil</strong> becomes <strong>Olive Oil</strong>), items are listed alphabetically and numbered, and duplicate protection with simple plural handling keeps your list clean.</p>
+                            <h3>Smart item entry</h3>
+                            <p>Type an item and press return. 1VocaList capitalizes each word, keeps items A–Z except priority items, and blocks duplicates, including simple plurals.</p>
                         </div>
                     </article>
 
-                    <!-- Continuous Voice Input -->
+                    <!-- Hands-free voice -->
                     <article class="feature">
                         <span class="feature-icon feature-icon--voice" aria-hidden="true">
                             <svg viewBox="0 0 24 24" focusable="false">
@@ -1325,55 +1308,12 @@ ASSETS (same directory)
                             </svg>
                         </span>
                         <div>
-                            <h3>Continuous Voice Input [Hands-Free]</h3>
-                            <p>Tap the mic and speak items back to back, with no commas or pauses (“bread butter apples chips”). A floating Listening… pill with a Done button stays on screen while the mic is live, powered by integrated Apple speech recognition.</p>
+                            <h3>Hands-free voice</h3>
+                            <p>Tap the mic and wait for “Listening”. Say one item, then pause to add it. Tap the mic again, or say “done”, to stop.</p>
                         </div>
                     </article>
 
-                    <!-- Review Before You Add -->
-                    <article class="feature">
-                        <span class="feature-icon feature-icon--review" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" focusable="false">
-                                <circle cx="12" cy="12" r="9"/>
-                                <path d="m8 12 3 3 5-6"/>
-                            </svg>
-                        </span>
-                        <div>
-                            <h3>Review Before You Add</h3>
-                            <p>A review sheet lets you edit names, uncheck or delete items, or Toggle All before adding. Duplicates are crossed out, labelled, and never added, even as you edit. Voice-added items get a small blue microphone badge.</p>
-                        </div>
-                    </article>
-
-                    <!-- Private iCloud Sync -->
-                    <article class="feature">
-                        <span class="feature-icon feature-icon--cloud" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" focusable="false">
-                                <path d="M6 19h12a4 4 0 0 0 1-7.87A7 7 0 0 0 5.2 9.2 5 5 0 0 0 6 19Z"/>
-                            </svg>
-                        </span>
-                        <div>
-                            <h3>Private iCloud Sync</h3>
-                            <p>Lists sync across your own devices automatically through your private iCloud account (CloudKit). The developer cannot read them, and the app works fully offline when iCloud is unavailable.</p>
-                        </div>
-                    </article>
-
-                    <!-- Collaborate & Share -->
-                    <article class="feature">
-                        <span class="feature-icon feature-icon--sharing" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" focusable="false">
-                                <circle cx="9" cy="7" r="3"/>
-                                <path d="M3 21v-2a6 6 0 0 1 12 0v2"/>
-                                <path d="M16 4a3 3 0 0 1 0 6"/>
-                                <path d="M18 14a5 5 0 0 1 3 5v2"/>
-                            </svg>
-                        </span>
-                        <div>
-                            <h3>Collaborate &amp; Share</h3>
-                            <p>Share a list with family or housemates through an invite-only iCloud link sent via Messages, WhatsApp, Mail, or AirDrop. Collaborators can read and edit, and every completed item shows “Done by” with the name of who finished it. You can also send a plain-text copy through the iOS share sheet.</p>
-                        </div>
-                    </article>
-
-                    <!-- Live Progress Tracking -->
+                    <!-- Live progress -->
                     <article class="feature">
                         <span class="feature-icon feature-icon--progress" aria-hidden="true">
                             <svg viewBox="0 0 24 24" focusable="false">
@@ -1383,8 +1323,36 @@ ASSETS (same directory)
                             </svg>
                         </span>
                         <div>
-                            <h3>Live Progress Tracking</h3>
-                            <p>Tap a row to mark it complete: it turns green, is struck through, and shows a timestamp. Each list has its own progress bar that updates in real time, and toasts confirm every action.</p>
+                            <h3>Live progress</h3>
+                            <p>The title shows how many items are completed out of the total. The bar fills as you check items off.</p>
+                        </div>
+                    </article>
+
+                    <!-- Priority items -->
+                    <article class="feature">
+                        <span class="feature-icon feature-icon--priority" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="M5 21V5"/>
+                                <path d="M5 5h13l-2 4 2 4H5"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <h3>Priority items</h3>
+                            <p>Press and hold an item, then choose Set Priority. Pick a date; a time is optional. Priority items move to the top in date order.</p>
+                        </div>
+                    </article>
+
+                    <!-- Lock screen reminders -->
+                    <article class="feature">
+                        <span class="feature-icon feature-icon--reminders" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false">
+                                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+                                <path d="M10 21h4"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <h3>Lock screen reminders</h3>
+                            <p>1VocaList can send a reminder when a priority is due: at the exact time you set, or 9:00 AM if you set no time. Turn reminders on or off in Settings.</p>
                         </div>
                     </article>
 
@@ -1401,8 +1369,8 @@ ASSETS (same directory)
                             </svg>
                         </span>
                         <div>
-                            <h3>Easy Clean Up</h3>
-                            <p>Use the list menu to Clear All Completed or Clear Everything, or delete any single item with the &times; icon. Onboarding, a Helpful Tips guide, and Settings keep everything easy to learn and manage.</p>
+                            <h3>Easy clean up</h3>
+                            <p>Clear all completed items or the whole list from the menu; both ask first. Deleting one item offers Undo for four seconds.</p>
                         </div>
                     </article>
                 </div>
@@ -1413,7 +1381,7 @@ ASSETS (same directory)
                 <div class="section-head">
                     <p class="eyebrow">The Screens</p>
                     <h2 id="screensTitle">A closer look at<br><span>1VocaList.</span></h2>
-                    <p>Explore the welcoming setup, thoughtful empty state, focused list view, and helpful guidance. Choose a card to preview it on the phone.</p>
+                    <p>Preview the welcome screen, empty state, focused checklist, and Helpful Tips. Choose a card to preview it on the phone.</p>
                 </div>
 
                 <div class="screens-layout">
@@ -1423,29 +1391,29 @@ ASSETS (same directory)
                                 <img id="screenPreview" src="./Welcome.png" alt="Welcome screen of the 1VocaList app" loading="lazy" decoding="async">
                             </div>
                         </div>
-                        <figcaption class="art-caption" id="screenCaption">A friendly introduction to getting started with 1VocaList.</figcaption>
+                        <figcaption class="art-caption" id="screenCaption">A friendly welcome screen leads into one focused checklist.</figcaption>
                     </figure>
 
                     <div class="screen-list" aria-label="Choose an app screen">
-                        <button class="screen-card" type="button" data-screen-image="./Welcome.png" data-screen-alt="Welcome screen of the 1VocaList app" data-screen-caption="A friendly introduction to getting started with 1VocaList." aria-pressed="true">
+                        <button class="screen-card" type="button" data-screen-image="./Welcome.png" data-screen-alt="Welcome screen of the 1VocaList app" data-screen-caption="A friendly welcome screen leads into one focused checklist." aria-pressed="true">
                             <span class="screen-number" aria-hidden="true">1</span>
-                            <h3>Welcome</h3>
-                            <p>Meet a simpler way to manage everyday lists, with a clear introduction to the app.</p>
+                            <h3>First launch</h3>
+                            <p>Get Started creates the default 1VocaList checklist. Later launches reopen the saved list.</p>
                         </button>
-                        <button class="screen-card" type="button" data-screen-image="./EmptyView.png" data-screen-alt="Empty view screen of the 1VocaList app" data-screen-caption="A calm empty state with a clear next step for creating your first list." aria-pressed="false">
+                        <button class="screen-card" type="button" data-screen-image="./EmptyView.png" data-screen-alt="Empty checklist screen of the 1VocaList app" data-screen-caption="The empty list prompts you to add the first item or use voice input." aria-pressed="false">
                             <span class="screen-number" aria-hidden="true">2</span>
-                            <h3>Start with a clean slate</h3>
-                            <p>The empty view gives new users a calm, uncluttered starting point and an obvious next step.</p>
+                            <h3>No items yet</h3>
+                            <p>A clear empty state invites you to add your first item or start voice input.</p>
                         </button>
-                        <button class="screen-card" type="button" data-screen-image="./OneScreen.png" data-screen-alt="List screen of the 1VocaList app" data-screen-caption="Keep items organized and progress easy to see in one focused list." aria-pressed="false">
+                        <button class="screen-card" type="button" data-screen-image="./OneScreen.png" data-screen-alt="The single checklist screen of the 1VocaList app" data-screen-caption="Priority items appear first; other items are sorted alphabetically." aria-pressed="false">
                             <span class="screen-number" aria-hidden="true">3</span>
-                            <h3>Everything in one screen</h3>
-                            <p>Keep items together, check off what’s done, and see your progress at a glance.</p>
+                            <h3>The checklist</h3>
+                            <p>Priority items appear first; other items stay A–Z, with completion and progress always visible.</p>
                         </button>
-                        <button class="screen-card" type="button" data-screen-image="./HelpfulTipsSheet.png" data-screen-alt="Helpful tips sheet in the 1VocaList app" data-screen-caption="Helpful tips make the app’s features easy to discover." aria-pressed="false">
+                        <button class="screen-card" type="button" data-screen-image="./HelpfulTipsSheet.png" data-screen-alt="Helpful Tips sheet in the 1VocaList app" data-screen-caption="Helpful Tips opens from the link in the item field on the checklist screen." aria-pressed="false">
                             <span class="screen-number" aria-hidden="true">4</span>
                             <h3>Helpful tips</h3>
-                            <p>A quick guide makes useful gestures and features easy to discover whenever you need them.</p>
+                            <p>Find practical guidance from the Helpful Tips link in the item field.</p>
                         </button>
                     </div>
                 </div>
@@ -1456,111 +1424,296 @@ ASSETS (same directory)
                 <div class="section-head">
                     <p class="eyebrow">Built With</p>
                     <h2 id="technologyTitle">Pure SwiftUI. <span>Zero third-party packages.</span></h2>
-                    <p>A single-target SwiftUI app using a lightweight MVVM structure, native system colours, and Apple frameworks end to end.</p>
+                    <p>An iPhone-only SwiftUI app built with Apple's native frameworks, local JSON persistence, and no developer server or third-party SDKs.</p>
                 </div>
 
                 <ul class="tech-tags" aria-label="Technologies used">
                     <li>Swift</li>
                     <li>SwiftUI</li>
-                    <li>CloudKit</li>
                     <li>Speech</li>
                     <li>AVFoundation</li>
-                    <li>Combine</li>
-                    <li>UIKit</li>
+                    <li>UserNotifications</li>
+                    <li>JSON</li>
+                    <li>XCTest</li>
                 </ul>
 
                 <div class="tech-grid">
                     <div class="tech-item">
                         <h3>Platforms</h3>
-                        <p>iPhone and iPad (iOS / iPadOS 16.0+)</p>
+                        <p>iPhone only, iOS 26.0 or later</p>
                     </div>
                     <div class="tech-item">
                         <h3>Architecture</h3>
                         <p>MVVM with one @MainActor observable data store</p>
                     </div>
                     <div class="tech-item">
-                        <h3>Sync &amp; Sharing</h3>
-                        <p>Custom CloudKit zone with invite-only shares</p>
+                        <h3>List model</h3>
+                        <p>One focused checklist; priority items first, then A–Z</p>
                     </div>
                     <div class="tech-item">
                         <h3>Voice Pipeline</h3>
-                        <p>AVAudioEngine and SFSpeechRecognizer with a custom spoken-item parser</p>
+                        <p>Apple Speech Recognition and AVAudioEngine; optional hands-free entry</p>
                     </div>
                     <div class="tech-item">
                         <h3>Local Storage</h3>
                         <p>JSON file in the app’s documents directory</p>
                     </div>
                     <div class="tech-item">
-                        <h3>Language</h3>
-                        <p>English UI; speech recognition follows the device locale</p>
+                        <h3>Reminders</h3>
+                        <p>Optional local notifications; no push service or server</p>
                     </div>
                 </div>
             </section>
 
-            <!-- INLINE PRIVACY POLICY (Always visible in main page flow) -->
+            <!-- PRIVACY POLICY -->
             <section class="section" id="privacy-policy" aria-labelledby="privacyTitle">
                 <div class="section-head">
                     <p class="eyebrow">Privacy Policy</p>
                     <h2 id="privacyTitle">Your data, <span>your choice.</span></h2>
-                    <p>Complete policy displayed directly in the document—no popup, separate page, or hidden terms.</p>
+                    <p>This policy reflects how 1VocaList stores checklist data, uses optional voice and local reminders, and handles feedback you choose to send.</p>
                 </div>
 
                 <div class="card privacy">
                     <div class="privacy-header-row">
-                        <span class="badge">No servers &middot; No accounts &middot; No ads or tracking</span>
-                        <span class="effective-date">Effective Date: December 8, 2026</span>
+                        <span class="badge">No accounts &middot; No ads &middot; No app tracking</span>
+                        <span class="effective-date">Last Updated: December 11, 2026 &middot; Effective: December 11, 2026</span>
                     </div>
 
                     <div class="privacy-intro">
-                        <p>Your privacy is important. This policy summarizes how 1VocaList handles your information.</p>
-                        <p>1VocaList has no developer servers, accounts, analytics, ads, tracking, or third-party SDKs. The developer does not receive your data.</p>
+                        <p>In short: 1VocaList keeps your lists on your device. There are no accounts, no advertising, no tracking, and no analytics. We do not sell or share your personal information. This policy explains what the app stores, how the optional voice feature works, and the choices you have.</p>
                     </div>
 
                     <div class="privacy-list">
                         <div class="p-item">
-                            <h3>Information Stored by the App</h3>
-                            <p>The app stores the following:</p>
-                            <ol>
-                                <li>List names and creation dates</li>
-                                <li>Item names and quantities</li>
-                                <li>Item completion status and timestamps</li>
-                                <li>The display name of whoever last completed an item</li>
-                                <li>Total and completed item counts</li>
-                            </ol>
+                            <h3>1. Who We Are</h3>
+                            <p>1VocaList is developed and maintained by Varun Patel (“we”, “us”, “our”). This Privacy Policy describes how information is handled when you use the 1VocaList app on your Apple device.</p>
                         </div>
 
                         <div class="p-item">
-                            <h3>Storage and iCloud</h3>
-                            <p>Your lists are saved on your device in a JSON file within the app’s documents directory and in your own private iCloud account (CloudKit) so they sync across your devices. The developer cannot read them. If iCloud is unavailable, the app works locally.</p>
+                            <h3>2. Information the App Stores</h3>
+                            <p>To work, 1VocaList stores the following information on your device:</p>
+                            <ul class="bullets">
+                                <li>List content: your list name and the names of the items you add.</li>
+                                <li>Item details: the date and time each item was added, whether it is marked as purchased, when it was marked as purchased, and any priority date (and optional time) you set.</li>
+                                <li>Progress counts: totals of items and completed items, calculated on your device.</li>
+                                <li>App preferences: simple settings such as whether voice input is active, which items were added by voice, and whether priority reminders are turned on.</li>
+                            </ul>
+                            <p>This information stays on your device. We do not receive, access, or store it on any server.</p>
                         </div>
 
                         <div class="p-item">
-                            <h3>Voice</h3>
-                            <p>While the microphone is on, audio is passed to Apple’s Speech Recognition, which may process it on-device or on Apple’s servers depending on your device and language. 1VocaList never saves audio, and only the items you confirm on the review sheet are stored.</p>
+                            <h3>3. Voice Input and Speech Recognition</h3>
+                            <p>Voice entry is optional and is off until you turn it on. When you tap the microphone button, iOS asks for permission to use the microphone and speech recognition.</p>
+                            <p>While voice input is on, the app listens for item names and for stop commands such as “Done”, “Stop”, or “Finish”. 1VocaList does not record or save audio. Only the text of items you choose to add is saved in your list.</p>
+                            <p>Speech is converted to text by Apple’s speech recognition technology. Depending on your device, language, and settings, audio may be processed on your device or sent to Apple to be transcribed. That processing is handled by Apple under Apple’s own privacy practices, and we do not receive the audio or the transcript from Apple.</p>
+                            <p>You can stop voice input at any time by tapping the microphone button or saying a stop command, and you can withdraw permission in iOS Settings &gt; Privacy &amp; Security.</p>
                         </div>
 
                         <div class="p-item">
-                            <h3>Sharing</h3>
-                            <p>Shared lists, including display names on items, are visible to the people you invite. Your display name defaults to your device name, so change it during onboarding if it contains your real name and you plan to share lists.</p>
+                            <h3>4. Priority Reminders (Notifications)</h3>
+                            <p>Priority reminders are optional and use local notifications scheduled by the app on your device. The first time you prioritize an item (or turn reminders back on in Settings), iOS asks for permission to send notifications.</p>
+                            <p>A reminder includes the item name, the list name, and the scheduled date and time, and it may be visible on your lock screen depending on your iOS notification and privacy settings. Reminders are created and delivered entirely on your device; no notification content is sent to us or to any server, and we do not use push notification services.</p>
+                            <p>You can turn reminders on or off at any time in 1VocaList Settings, or change notification permission in iOS Settings &gt; Notifications. Completing an item, removing its priority, deleting it, or clearing your data cancels its pending reminder.</p>
                         </div>
 
                         <div class="p-item">
-                            <h3>Ratings and Feedback</h3>
-                            <p>Ratings and comments you enter stay on your device and are never uploaded.</p>
+                            <h3>5. Information We Do Not Collect</h3>
+                            <p>1VocaList does not collect, request, or have access to:</p>
+                            <ul class="bullets">
+                                <li>Your name, email address, phone number, or any account information (1VocaList has no accounts).</li>
+                                <li>Your contacts, photos, files, or location.</li>
+                                <li>Advertising identifiers or device identifiers for tracking.</li>
+                                <li>Usage analytics, behavioral data, or profiles built by us.</li>
+                                <li>Payment information.</li>
+                            </ul>
                         </div>
 
                         <div class="p-item">
-                            <h3>Your Control Over Your Data</h3>
-                            <p>You have full control over your data: add or delete items and lists at any time, or use Clear All Data in Settings to remove lists from the device. Lists still in iCloud sync back until deleted individually.</p>
+                            <h3>6. How We Use Information</h3>
+                            <p>Information on your device is used only to run the features you see in the app: displaying and sorting your items, preventing duplicate entries, tracking your progress, and processing voice input when you turn it on. It is never used for advertising, profiling, or sold to anyone.</p>
                         </div>
 
                         <div class="p-item">
-                            <h3>Contact</h3>
-                            <p>Questions? Contact <a href="mailto:varun1329@icloud.com">varun1329@icloud.com</a>.</p>
+                            <h3>7. Storage and Security</h3>
+                            <p>Your lists are saved in a file inside the app’s private storage on your device. They are protected by the security features of iOS, including your device passcode, Face ID or Touch ID, and device encryption.</p>
+                            <p>If you back up your device (for example with iCloud Backup or a computer backup), app data may be included in that backup. Backups are managed by Apple under your Apple Account settings, not by us.</p>
+                            <p>No method of storage is perfectly secure. To protect your data, keep your device updated and protected with a passcode.</p>
+                        </div>
+
+                        <div class="p-item">
+                            <h3>8. Sharing and Disclosure</h3>
+                            <p>We do not sell, rent, trade, or share your personal information. Because your lists never leave your device through the app, we have no list data to disclose to advertisers, data brokers, or other third parties.</p>
+                        </div>
+
+                        <div class="p-item">
+                            <h3>9. Third-Party Services</h3>
+                            <p>1VocaList does not include third-party advertising, analytics, or tracking tools. It relies on services built into Apple’s platform: speech recognition and local notifications (described above), device backups, and the App Store. Apple’s handling of data is described in Apple’s Privacy Policy.</p>
+                            <p>If you choose to share app analytics or crash reports with developers in your iOS settings, Apple may provide us with aggregated, anonymous reports. We cannot identify you from them.</p>
+                        </div>
+
+                        <div class="p-item">
+                            <h3>10. Contacting Us by Email</h3>
+                            <p>The Send Feedback option opens a form inside the app. You choose a topic, write your message, and can optionally add your name and a reply-to email address. Before anything is sent, the app asks you to confirm. The message is then handled by your Mail account inside the app; 1VocaList keeps no copy of it. You can include app version, iOS version, and device model, and you can turn that section off. Nothing is sent unless you confirm and send. If you send it, we receive your email address, the technical details you chose to include, and whatever you write. We use that information only to respond to you and to improve the app, and we do not share it. You can ask us to delete your messages at any time.</p>
+                        </div>
+
+                        <div class="p-item">
+                            <h3>11. Data Retention and Deletion</h3>
+                            <p>Your data is kept on your device until you delete it. You can delete it in several ways:</p>
+                            <ul class="bullets">
+                                <li>Delete an individual item using the delete icon on its row.</li>
+                                <li>Use Clear All Completed or Clear Everything from the menu on the list screen.</li>
+                                <li>Use Clear All Data in Settings to permanently remove all lists and items.</li>
+                                <li>Delete the app, which removes its data from your device.</li>
+                            </ul>
+                            <p>Deleted data cannot be recovered by us. Copies stored in your own device backups may remain until those backups expire or are deleted.</p>
+                        </div>
+
+                        <div class="p-item">
+                            <h3>12. Your Privacy Rights</h3>
+                            <p>Because your information is stored on your device and not held by us, you can view, correct, export by screen, and delete it directly in the app at any time.</p>
+                            <p>Depending on where you live, such as the European Economic Area, the United Kingdom, or California, you may have additional rights over your personal information, including the right to access, correct, delete, or object to its use. We do not sell or share personal information as those terms are defined by privacy laws, and we do not track you across other companies’ apps or websites. To make a request about any email you have sent us, contact us using the details below.</p>
+                        </div>
+
+                        <div class="p-item">
+                            <h3>13. Children’s Privacy</h3>
+                            <p>1VocaList is not directed to children under 13 (or under the minimum age required in your country), and we do not knowingly collect personal information from children. Because the app does not collect personal information, no child’s data is sent to us through it. If you believe a child has sent us personal information by email, please contact us and we will delete it.</p>
+                        </div>
+
+                        <div class="p-item">
+                            <h3>14. International Use</h3>
+                            <p>We do not transfer your list data across borders because we never receive it. If Apple processes speech recognition or backups in other countries, Apple’s policies and safeguards apply.</p>
+                        </div>
+
+                        <div class="p-item">
+                            <h3>15. Changes to This Policy</h3>
+                            <p>We may update this Privacy Policy from time to time, for example if the app adds new features. When we do, we will change the “Last Updated” date above, and for material changes we will make the update visible in the app or its release notes. Continued use of 1VocaList after an update means you accept the revised policy.</p>
+                        </div>
+
+                        <div class="p-item">
+                            <h3>16. Contact Us</h3>
+                            <p>If you have questions about this Privacy Policy or your data, email us at <a href="mailto:varun1329@icloud.com">varun1329@icloud.com</a>.</p>
                         </div>
                     </div>
 
-                    <p class="policy-note">Your lists stay on your device and in your iCloud.</p>
+                    <p class="policy-note">Your checklist stays in the app’s private storage. Feedback is sent only if you choose to confirm and send it.</p>
+                </div>
+            </section>
+
+            <!-- TERMS OF USE -->
+            <section class="section" id="terms-of-use" aria-labelledby="termsTitle">
+                <div class="section-head">
+                    <p class="eyebrow">Terms of Use</p>
+                    <h2 id="termsTitle">Clear terms. <span>Focused on the app.</span></h2>
+                    <p>These terms are based on the Terms of Use shown in 1VocaList Settings.</p>
+                </div>
+
+                <div class="card privacy">
+                    <div class="privacy-header-row">
+                        <span class="badge">1VocaList &middot; Version 1.0</span>
+                        <span class="effective-date">Last Updated: December 11, 2026</span>
+                    </div>
+
+                    <div class="privacy-intro">
+                        <p>These Terms of Use form an agreement between you and the developer of 1VocaList. Please read them carefully. By downloading or using the app, you agree to be bound by them.</p>
+                    </div>
+
+                    <div class="privacy-list">
+                        <div class="p-item">
+                            <h3>1. Acceptance of Terms</h3>
+                            <p>By downloading, installing, or using 1VocaList you agree to these Terms of Use and to our Privacy Policy. If you do not agree, do not use the app. These Terms apply in addition to Apple’s App Store terms and the Apple Media Services Terms and Conditions.</p>
+                        </div>
+                        <div class="p-item">
+                            <h3>2. Eligibility</h3>
+                            <p>You must be old enough to form a binding agreement where you live, or have the permission of a parent or legal guardian, to use 1VocaList.</p>
+                        </div>
+                        <div class="p-item">
+                            <h3>3. License</h3>
+                            <p>We grant you a limited, personal, non-exclusive, non-transferable, revocable license to download and use 1VocaList on Apple devices that you own or control, for personal, non-commercial purposes, as permitted by the App Store usage rules. All rights not expressly granted are reserved.</p>
+                        </div>
+                        <div class="p-item">
+                            <h3>4. Acceptable Use</h3>
+                            <p>When using 1VocaList you agree not to:</p>
+                            <ul class="bullets">
+                                <li>Copy, modify, distribute, sell, lease, or create derivative works of the app, except as permitted by law.</li>
+                                <li>Reverse engineer, decompile, or attempt to extract the source code of the app, except where the law allows it despite this restriction.</li>
+                                <li>Use the app for any unlawful purpose or in violation of any applicable laws.</li>
+                                <li>Interfere with, disable, or circumvent the app’s features or security.</li>
+                                <li>Remove or alter any copyright or other proprietary notices.</li>
+                                <li>Use the app for commercial purposes without our written permission.</li>
+                            </ul>
+                        </div>
+                        <div class="p-item">
+                            <h3>5. Your Content and Data</h3>
+                            <p>You own the lists and items you create. 1VocaList stores them on your device, and we do not have access to them and cannot recover them if they are lost or deleted.</p>
+                            <p>You are responsible for your own data and for keeping device backups. Actions such as deleting items, Clear Everything, or Clear All Data are permanent. Features like automatic capitalization, sorting, and duplicate detection are conveniences and may not always be accurate, so please review your lists.</p>
+                        </div>
+                        <div class="p-item">
+                            <h3>6. Voice Input</h3>
+                            <p>Voice input is optional and requires your permission for the microphone and speech recognition. Recognition may be inaccurate, so please check the items that are added. Do not use voice input in situations where doing so could be unsafe, such as while driving, and be mindful that the microphone may pick up nearby speech. How speech is processed is described in our Privacy Policy.</p>
+                        </div>
+                        <div class="p-item">
+                            <h3>7. Priority Reminders</h3>
+                            <p>Priority reminders are an optional convenience and require your permission for notifications. Reminders depend on iOS and your device settings (including notification permission, Focus modes, Do Not Disturb, and Low Power behavior), so they may be delayed, silenced, grouped, or not shown. Date-only priorities are reminded at 9:00 AM. Do not rely on reminders for time-critical, medical, or safety-related tasks; please also check your list in the app.</p>
+                        </div>
+                        <div class="p-item">
+                            <h3>8. Privacy</h3>
+                            <p>Your use of 1VocaList is also governed by our <a href="#privacy-policy">Privacy Policy</a>, which explains how information is handled.</p>
+                        </div>
+                        <div class="p-item">
+                            <h3>9. Intellectual Property</h3>
+                            <p>1VocaList, including its name, design, text, graphics, and code, is owned by the developer or its licensors and is protected by copyright and other laws. These Terms give you no ownership rights in the app. You keep ownership of the content you create in it.</p>
+                        </div>
+                        <div class="p-item">
+                            <h3>10. Feedback</h3>
+                            <p>If you send us suggestions or feedback, we may use them to improve the app without any obligation or payment to you.</p>
+                        </div>
+                        <div class="p-item">
+                            <h3>11. Updates and Availability</h3>
+                            <p>We may update, change, suspend, or discontinue features of the app at any time. We have no obligation to provide updates, maintenance, or support, although we will make reasonable efforts to respond to questions sent to the contact address below.</p>
+                        </div>
+                        <div class="p-item">
+                            <h3>12. Disclaimer of Warranties</h3>
+                            <p>To the maximum extent permitted by law, 1VocaList is provided “as is” and “as available”, without warranties of any kind, whether express or implied, including implied warranties of merchantability, fitness for a particular purpose, and non-infringement. We do not guarantee that the app will be uninterrupted, error-free, or free of harmful components, or that your data will never be lost.</p>
+                        </div>
+                        <div class="p-item">
+                            <h3>13. Limitation of Liability</h3>
+                            <p>To the maximum extent permitted by law, the developer will not be liable for any indirect, incidental, special, consequential, or punitive damages, or for any loss of data, profits, or goodwill, arising from your use of or inability to use 1VocaList. Our total liability for any claim relating to the app will not exceed the amount you paid for it, if any.</p>
+                            <p>Nothing in these Terms limits any liability or any consumer rights that cannot be limited or excluded under the law that applies to you.</p>
+                        </div>
+                        <div class="p-item">
+                            <h3>14. Apple Terms</h3>
+                            <p>You acknowledge and agree that:</p>
+                            <ul class="bullets">
+                                <li>These Terms are between you and the developer, not Apple. The developer, not Apple, is responsible for 1VocaList and its content.</li>
+                                <li>Apple has no obligation to provide any maintenance or support for the app.</li>
+                                <li>If the app fails to meet an applicable warranty, you may notify Apple and Apple will refund the purchase price, if any. To the maximum extent permitted by law, Apple has no other warranty obligation for the app.</li>
+                                <li>The developer, not Apple, is responsible for addressing claims relating to the app, including product liability claims, legal or regulatory compliance, and consumer protection or privacy claims, and for any third-party claim that the app infringes intellectual property rights.</li>
+                                <li>You confirm that you are not located in a country subject to a U.S. government embargo or designated as a “terrorist supporting” country, and that you are not on any U.S. government list of prohibited or restricted parties.</li>
+                                <li>You must comply with applicable third-party terms, such as your wireless service agreement, when using the app.</li>
+                                <li>Apple and its subsidiaries are third-party beneficiaries of these Terms and may enforce them against you once you accept them.</li>
+                            </ul>
+                        </div>
+                        <div class="p-item">
+                            <h3>15. Termination</h3>
+                            <p>You can stop using 1VocaList at any time by deleting the app. Your license ends automatically if you break these Terms, and we may stop making the app available at any time. Sections that by their nature should continue, such as ownership, disclaimers, and limits of liability, will continue after termination.</p>
+                        </div>
+                        <div class="p-item">
+                            <h3>16. Governing Law</h3>
+                            <p>These Terms are governed by the laws of the jurisdiction where the developer resides, without regard to conflict of law rules. This does not take away any mandatory consumer protections you have under the laws of the place where you live.</p>
+                        </div>
+                        <div class="p-item">
+                            <h3>17. Changes to These Terms</h3>
+                            <p>We may update these Terms from time to time. We will change the “Last Updated” date above, and for material changes we will make the update visible in the app or its release notes. Continued use of 1VocaList after an update means you accept the revised Terms. If you do not agree, please stop using the app.</p>
+                        </div>
+                        <div class="p-item">
+                            <h3>18. General</h3>
+                            <p>These Terms and the Privacy Policy are the entire agreement between you and the developer about the app. If any part of these Terms is found to be unenforceable, the rest will remain in effect. Our not enforcing a right is not a waiver of it.</p>
+                        </div>
+                        <div class="p-item">
+                            <h3>19. Contact Us</h3>
+                            <p>If you have questions about these Terms, email us at <a href="mailto:varun1329@icloud.com">varun1329@icloud.com</a>.</p>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -1570,7 +1723,7 @@ ASSETS (same directory)
                     <div>
                         <p class="eyebrow">Version 1.0 (Build 1.0)</p>
                         <h2>One focused checklist. Zero clutter.</h2>
-                        <p>Available now on the App Store for iPhone and iPad.</p>
+                        <p>Available now on the App Store for iPhone. Requires iOS 26.0 or later.</p>
                     </div>
                     <a href="https://apple.co/4sMzuw9" class="store-link">
                         <picture id="closingStorePicture">
