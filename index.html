@@ -13,7 +13,7 @@ LAYOUT & BEHAVIOR
   tap-to-open card modal.
 
 THEME & DATA
-  Preserves 1VocaList's native iOS Light / Dark / Auto theme tokens and
+  Preserves 1VocaList's native iOS Light / Dark theme tokens and
   1VocaList v1.0 (build 1.0) documentation facts: iPhone only, iOS 26.0+,
   single-list mode, local JSON persistence (VocaListData.json), 60-reminder
   cap, plural-aware duplicates, 4s Undo, save-error banner, and no CloudKit
@@ -30,7 +30,7 @@ THEME & DATA
     <title>1VocaList — Focused Checklist for iPhone</title>
     <link rel="icon" href="./18.png" type="image/png">
     <style>
-        /* 1. TOKENS - 1VocaList Light / Dark / Auto theme */
+        /* 1. TOKENS - 1VocaList Light / Dark theme */
         :root {
             color-scheme: light dark;
             --page: #f2f2f7;
@@ -472,7 +472,7 @@ THEME & DATA
         }
         .privacy a, .faq a { color: var(--accent-strong); font-weight: 600; text-decoration: underline; text-underline-offset: 0.18em; }
 
-        /* faq */
+        /* faq / q&a */
         .faq { display: grid; gap: 0.6rem; max-width: 52rem; }
         .faq details { border: 1px solid var(--border); border-radius: 1rem; background: var(--card); overflow: hidden; }
         .faq summary {
@@ -484,6 +484,7 @@ THEME & DATA
         .faq summary::after { content: "+"; flex: 0 0 auto; color: var(--accent); font-size: 1.25rem; font-weight: 700; }
         .faq details[open] summary::after { content: "\2212"; }
         .faq details p { padding: 0 1.05rem 1rem; color: var(--muted); font-size: 0.88rem; line-height: 1.75; }
+        .faq code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.84em; color: var(--text); }
 
         /* closing */
         .closing { padding-block: clamp(2.25rem, 6vw, 4.2rem); }
@@ -563,9 +564,6 @@ THEME & DATA
             .hero-actions { flex-direction: column; }
             .hero-actions .btn { width: 100%; }
             .feature-grid, .steps, .honest-grid { gap: 0.65rem; }
-
-            /* phones: hide Home pill in the nav */
-            .site-nav a[href="/"] { display: none; }
 
             /* What it does & Care in the details: compact 2-column tiles; tap a tile for modal details */
             .feature-grid, .honest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
@@ -662,7 +660,7 @@ THEME & DATA
 
     <header class="site-header">
         <div class="wrap header-in">
-            <a class="brand" href="./index.html" aria-label="1VocaList home">
+            <a class="brand" href="#top" aria-label="1VocaList home">
                 <span class="brand-mark" id="brandMark">
                     <img src="./18.png" alt="" width="44" height="44">
                     <svg class="brand-fallback-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -722,7 +720,7 @@ THEME & DATA
                                 <div class="mock-row"><span class="mock-chip">S</span><span class="mock-lines"><span class="mock-name">Smart item entry</span><span class="mock-meta">Auto-caps &amp; 80-char limit</span></span></div>
                                 <div class="mock-row"><span class="mock-chip">V</span><span class="mock-lines"><span class="mock-name">Hands-free voice</span><span class="mock-meta">9 spoken stop phrases</span></span></div>
                                 <div class="mock-row"><span class="mock-chip">R</span><span class="mock-lines"><span class="mock-name">Lock screen reminders</span><span class="mock-meta">Up to 60 soonest items</span></span></div>
-                                <div class="mock-voice">Get Started · 1VocaList</div>
+                                <div class="mock-voice">Get Started &middot; 1VocaList</div>
                             </div>
                         </div>
                     </div>
@@ -743,7 +741,7 @@ THEME & DATA
                 <div class="section-head">
                     <p class="eyebrow">What it does</p>
                     <h2 id="featuresTitle">Fast entry, voice, and <span>calm control.</span></h2>
-                    <p>1VocaList manages one list (`1VocaList`) with native iOS 26+ grouped surfaces, automatic duplicate checks, and local-only storage.</p>
+                    <p>1VocaList manages one list (1VocaList) with native iOS 26+ grouped surfaces, automatic duplicate checks, and local-only storage.</p>
                     <p class="tap-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 014 0v6M13 11V9a2 2 0 014 0v2M17 11v-1a2 2 0 014 0v5a7 7 0 01-7 7h-1.5a7 7 0 01-5.6-2.8L4 15a2 2 0 013-2.5l2 2"/></svg><span>Tap any card below to find out more about it.</span></p>
                 </div>
 
@@ -786,7 +784,7 @@ THEME & DATA
                     </article>
                     <article class="feature">
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></span>
-                        <div><h3>Appearance &amp; permissions</h3><p>Switch between Auto, Light, and Dark, inspect live Microphone, Speech, and Notification statuses, and manage local data.</p></div>
+                        <div><h3>Appearance &amp; permissions</h3><p>Switch between Light and Dark, inspect live Microphone, Speech, and Notification statuses, and manage local data.</p></div>
                     </article>
                     <article class="feature">
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg></span>
@@ -817,7 +815,7 @@ THEME & DATA
                                         <div class="mock-row"><span class="mock-chip">S</span><span class="mock-lines"><span class="mock-name">Smart item entry</span><span class="mock-meta">Auto-caps &amp; 80-char limit</span></span></div>
                                         <div class="mock-row"><span class="mock-chip">V</span><span class="mock-lines"><span class="mock-name">Hands-free voice</span><span class="mock-meta">9 spoken stop phrases</span></span></div>
                                         <div class="mock-row"><span class="mock-chip">R</span><span class="mock-lines"><span class="mock-name">Lock screen reminders</span><span class="mock-meta">Up to 60 soonest items</span></span></div>
-                                        <div class="mock-voice">Get Started · 1VocaList</div>
+                                        <div class="mock-voice">Get Started &middot; 1VocaList</div>
                                     </div>
                                 </div>
                             </div>
@@ -829,25 +827,25 @@ THEME & DATA
                         <li>
                             <button type="button" class="screen-card" aria-pressed="true" data-img="./Welcome.png" data-variant="welcome" data-caption="Welcome screen on a fresh install with the drifting blue/green wash." data-alt="1VocaList welcome screen showing the app symbol, tagline, six feature rows, and Get Started button.">
                                 <span class="mark" aria-hidden="true">1</span>
-                                <div><h3>Welcome screen</h3><p>Native grouped layout introducing Smart item entry, Hands-free voice, Live progress, Priority items, Lock screen reminders, and Easy clean up.</p></div>
+                                <div><h3>Welcome</h3><p>Native grouped layout introducing Smart item entry, Hands-free voice, Live progress, Priority items, Lock screen reminders, and Easy clean up.</p></div>
                             </button>
                         </li>
                         <li>
                             <button type="button" class="screen-card" aria-pressed="false" data-img="./EmptyView.png" data-variant="empty" data-caption="Empty list state with the smart item field and Helpful Tips link." data-alt="1VocaList empty state showing No Items Yet and the entry field above.">
                                 <span class="mark" aria-hidden="true">2</span>
-                                <div><h3>Clean empty state</h3><p>Shows No Items Yet while keeping the entry field, clear-X, microphone control, and Helpful Tips link ready.</p></div>
+                                <div><h3>EmptyView</h3><p>Shows No Items Yet while keeping the entry field, clear-X, microphone control, and Helpful Tips link ready.</p></div>
                             </button>
                         </li>
                         <li>
                             <button type="button" class="screen-card" aria-pressed="false" data-img="./OneScreen.png" data-variant="list" data-caption="Main checklist with progress bar, priority rows, and green completed rows." data-alt="1VocaList checklist screen with completed/total progress bar and grouped item rows.">
                                 <span class="mark" aria-hidden="true">3</span>
-                                <div><h3>Focused list view</h3><p>Displays completed/total progress, priority items at the top, welcome-style 30 pt letter chips, and soft green completed rows.</p></div>
+                                <div><h3>OneScreen</h3><p>Displays completed/total progress, priority items at the top, welcome-style 30 pt letter chips, and soft green completed rows.</p></div>
                             </button>
                         </li>
                         <li>
                             <button type="button" class="screen-card" aria-pressed="false" data-img="./HelpfulTipsSheet.png" data-variant="tips" data-caption="Helpful Tips sheet with spoken stop commands and practical details." data-alt="1VocaList Helpful Tips sheet listing the six core features and stop phrases.">
                                 <span class="mark" aria-hidden="true">4</span>
-                                <div><h3>Helpful Tips sheet</h3><p>Opened from the item field's link, pairing the six core capabilities with exact details and spoken stop commands.</p></div>
+                                <div><h3>HelpfulTipsSheet</h3><p>Opened from the item field's link, pairing the six core capabilities with exact details and spoken stop commands.</p></div>
                             </button>
                         </li>
                     </ul>
@@ -951,50 +949,6 @@ THEME & DATA
                 </div>
             </section>
 
-            <section class="section" id="faq" aria-labelledby="faqTitle">
-                <div class="section-head">
-                    <p class="eyebrow">Questions</p>
-                    <h2 id="faqTitle">Short answers <span>to the usual asks.</span></h2>
-                </div>
-
-                <div class="faq">
-                    <details>
-                        <summary>Does 1VocaList sync across devices with iCloud?</summary>
-                        <p>No. Version 1.0 runs in single-list mode with local JSON storage on your iPhone (device/iCloud backups still follow your Apple Account settings).</p>
-                    </details>
-                    <details>
-                        <summary>Which spoken phrases stop hands-free voice entry?</summary>
-                        <p>Whole-utterance matches for done, stop, finish, finished, thats all, im done, all done, stop listening, and end voice input stop listening without adding an item.</p>
-                    </details>
-                    <details>
-                        <summary>When does the one-time same-day close reminder fire?</summary>
-                        <p>When an uncompleted item has a priority for today at or after 9:00 AM (and for timed items, scheduled for 9:00 AM or later), leaving the app schedules a one-time reminder ~10 seconds later.</p>
-                    </details>
-                    <details>
-                        <summary>How many priority reminders can be pending at once?</summary>
-                        <p>1VocaList schedules up to 60 calendar reminders (soonest first) to stay safely within iOS's 64-pending-notification limit.</p>
-                    </details>
-                    <details>
-                        <summary>Does tapping a row check it off?</summary>
-                        <p>No. Completion is toggled only by the trailing circle/checkmark control so scrolling or long-pressing for Set Priority never causes accidental check-offs.</p>
-                    </details>
-                    <details>
-                        <summary>Why is there no search bar?</summary>
-                        <p>The bottom search bar was removed before version 1.0 so every item remains visible in one focused checklist.</p>
-                    </details>
-                </div>
-            </section>
-
-            <section class="closing" aria-label="Release summary">
-                <div class="closing-card">
-                    <div>
-                        <p class="eyebrow">Version 1.0 &middot; Build 1.0</p>
-                        <h2>One focused checklist. Zero clutter.</h2>
-                        <p>Native iOS 26+ SwiftUI, local JSON storage, and 50 unit tests plus UI verification.</p>
-                    </div>
-                    <a class="btn" href="#top">Back to overview</a>
-                </div>
-            </section>
             <section class="section" id="qa" aria-labelledby="qaTitle">
                 <div class="section-head">
                     <p class="eyebrow">Q&amp;A</p>
@@ -1037,6 +991,16 @@ THEME & DATA
                 </div>
             </section>
 
+            <section class="closing" aria-label="Release summary">
+                <div class="closing-card">
+                    <div>
+                        <p class="eyebrow">Version 1.0 &middot; Build 1.0</p>
+                        <h2>One focused checklist. Zero clutter.</h2>
+                        <p>Native iOS 26+ SwiftUI, local JSON storage, and 50 unit tests plus UI verification.</p>
+                    </div>
+                    <a class="btn" href="#top">Back to overview</a>
+                </div>
+            </section>
         </div>
     </main>
 
@@ -1111,10 +1075,10 @@ THEME & DATA
                         '<div class="mock-row"><span class="mock-chip">S</span><span class="mock-lines"><span class="mock-name">Smart item entry</span><span class="mock-meta">Auto-caps &amp; 80-char limit</span></span></div>' +
                         '<div class="mock-row"><span class="mock-chip">V</span><span class="mock-lines"><span class="mock-name">Hands-free voice</span><span class="mock-meta">9 spoken stop phrases</span></span></div>' +
                         '<div class="mock-row"><span class="mock-chip">R</span><span class="mock-lines"><span class="mock-name">Lock screen reminders</span><span class="mock-meta">Up to 60 soonest items</span></span></div>' +
-                        '<div class="mock-voice">Get Started · 1VocaList</div>';
+                        '<div class="mock-voice">Get Started &middot; 1VocaList</div>';
                 } else if (variant === 'empty') {
                     mock.innerHTML = '<div class="mock-top"><span class="mock-title">1VocaList</span><span class="mock-pill">0 / 0</span></div>' +
-                        '<div class="mock-row"><span class="mock-chip">+</span><span class="mock-lines"><span class="mock-name">Add an item…</span><span class="mock-meta">Helpful Tips · Mic ready</span></span></div>' +
+                        '<div class="mock-row"><span class="mock-chip">+</span><span class="mock-lines"><span class="mock-name">Add an item&hellip;</span><span class="mock-meta">Helpful Tips &middot; Mic ready</span></span></div>' +
                         '<span class="mock-section">Empty State</span>' +
                         '<div class="mock-row"><span class="mock-chip">i</span><span class="mock-lines"><span class="mock-name">No Items Yet</span><span class="mock-meta">Type or speak to begin</span></span></div>' +
                         '<div class="mock-voice">Tap Mic to Dictate</div>';
@@ -1128,9 +1092,9 @@ THEME & DATA
                     mock.innerHTML = '<div class="mock-top"><span class="mock-title">1VocaList</span><span class="mock-pill">7 / 11</span></div>' +
                         '<div class="mock-bar"><span></span></div>' +
                         '<span class="mock-section">Priority Items</span>' +
-                        '<div class="mock-row"><span class="mock-chip">D</span><span class="mock-lines"><span class="mock-name">Dentist</span><span class="mock-meta">Due tomorrow · 9:00 AM</span></span></div>' +
+                        '<div class="mock-row"><span class="mock-chip">D</span><span class="mock-lines"><span class="mock-name">Dentist</span><span class="mock-meta">Due tomorrow &middot; 9:00 AM</span></span></div>' +
                         '<div class="mock-row is-done"><span class="mock-chip">&#10003;</span><span class="mock-lines"><span class="mock-name">Olive Oil</span><span class="mock-meta">Completed today</span></span></div>' +
-                        '<div class="mock-voice">Listening · Say "done" to stop</div>';
+                        '<div class="mock-voice">Listening &middot; Say "done" to stop</div>';
                 }
             }
 
