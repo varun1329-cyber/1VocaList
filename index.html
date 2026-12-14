@@ -17,8 +17,7 @@ DESIGN SYSTEM SOURCE
     targets, and Dynamic Type / SF Pro typography.
 
 ASSETS (same directory)
-  ./20.jpg             Light-appearance app icon
-  ./21.jpg             Dark-appearance app icon
+  ./18.png             App icon
   ./vocalistimage.png   Main 1VocaList app screenshot
   ./white.svg          App Store badge (light appearance)
   ./black.svg          App Store badge (dark appearance)
@@ -32,7 +31,7 @@ ASSETS (same directory)
     <meta name="description" content="1VocaList: a fast, private list manager for iPhone and iPad with continuous voice entry, smart duplicate protection, and iCloud sharing.">
     <meta name="author" content="Varun Patel">
     <title>1VocaList — Features, Technology &amp; Privacy Policy</title>
-    <link rel="icon" href="./20.jpg" type="image/jpeg">
+    <link rel="icon" href="./18.png" type="image/png">
     <style>
         /* ====================================================================
            1. APP THEME TOKENS (AppTheme.swift / AppThemeSupport.swift)
@@ -496,6 +495,45 @@ ASSETS (same directory)
             color: var(--text-secondary);
             font-size: 0.76rem;
             text-align: center;
+        }
+        .screens-layout {
+            display: grid;
+            grid-template-columns: minmax(13rem, 0.72fr) minmax(0, 1.28fr);
+            align-items: center;
+            gap: clamp(1.5rem, 5vw, 4.5rem);
+        }
+        .screens-phone .phone { width: min(17rem, 100%); }
+        .screen-list { display: grid; gap: 0.75rem; }
+        .screen-card {
+            display: block;
+            width: 100%;
+            min-height: var(--tap-target);
+            padding: 1rem 1.15rem;
+            border: 1px solid var(--separator);
+            border-radius: var(--radius-xl);
+            background: var(--card);
+            color: var(--text-primary);
+            font: inherit;
+            text-align: start;
+            cursor: pointer;
+            box-shadow: var(--shadow-card);
+            transition: border-color 0.15s ease-out, background-color 0.15s ease-out, transform 0.15s ease-out;
+        }
+        .screen-card:hover { transform: translateY(-1px); }
+        .screen-card[aria-pressed="true"] {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+        .screen-card h3 {
+            font-size: 1rem;
+            font-weight: 680;
+            line-height: 1.35;
+        }
+        .screen-card p {
+            margin-block-start: 0.3rem;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            line-height: 1.62;
         }
 
         /* ====================================================================
@@ -1013,6 +1051,8 @@ ASSETS (same directory)
             .hero { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
             h1 { max-width: 16ch; }
             .phone { width: min(15.5rem, 60vw); }
+            .screens-layout { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+            .screens-phone .phone { width: min(17rem, 66vw); }
         }
 
         @media (max-width: 48rem) {
@@ -1152,8 +1192,7 @@ ASSETS (same directory)
             <a class="brand" href="#top" aria-label="1VocaList top">
                 <span class="brand-icon">
                     <picture id="brandIconPicture">
-                        <source id="brandIconDark" srcset="./21.jpg" media="(prefers-color-scheme: dark)">
-                        <img id="brandIconImg" src="./20.jpg" alt="" width="44" height="44" decoding="async">
+                        <img id="brandIconImg" src="./18.png" alt="" width="44" height="44" decoding="async">
                     </picture>
                 </span>
                 <span>
@@ -1171,6 +1210,7 @@ ASSETS (same directory)
                         <span>Home</span>
                     </a>
                     <a href="#features">Features</a>
+                    <a href="#screens">Screens</a>
                     <a href="#built-with">Built With</a>
                     <a href="#privacy-policy">Privacy</a>
                 </nav>
@@ -1370,6 +1410,45 @@ ASSETS (same directory)
                 </div>
             </section>
 
+            <!-- APP SCREENS -->
+            <section class="section" id="screens" aria-labelledby="screensTitle">
+                <div class="section-head">
+                    <p class="eyebrow">The Screens</p>
+                    <h2 id="screensTitle">A closer look at <span>1VocaList.</span></h2>
+                    <p>Explore the welcoming setup, thoughtful empty state, focused list view, and helpful guidance. Choose a card to preview it on the phone.</p>
+                </div>
+
+                <div class="screens-layout">
+                    <figure class="hero-visual screens-phone">
+                        <div class="phone">
+                            <div class="phone-screen">
+                                <img id="screenPreview" src="./Welcome.png" alt="Welcome screen of the 1VocaList app" loading="lazy" decoding="async">
+                            </div>
+                        </div>
+                        <figcaption class="art-caption" id="screenCaption">A friendly introduction to getting started with 1VocaList.</figcaption>
+                    </figure>
+
+                    <div class="screen-list" aria-label="Choose an app screen">
+                        <button class="screen-card" type="button" data-screen-image="./Welcome.png" data-screen-alt="Welcome screen of the 1VocaList app" data-screen-caption="A friendly introduction to getting started with 1VocaList." aria-pressed="true">
+                            <h3>Welcome</h3>
+                            <p>Meet a simpler way to manage everyday lists, with a clear introduction to the app.</p>
+                        </button>
+                        <button class="screen-card" type="button" data-screen-image="./EmptyView.png" data-screen-alt="Empty view screen of the 1VocaList app" data-screen-caption="A calm empty state with a clear next step for creating your first list." aria-pressed="false">
+                            <h3>Start with a clean slate</h3>
+                            <p>The empty view gives new users a calm, uncluttered starting point and an obvious next step.</p>
+                        </button>
+                        <button class="screen-card" type="button" data-screen-image="./OneScreen.png" data-screen-alt="List screen of the 1VocaList app" data-screen-caption="Keep items organized and progress easy to see in one focused list." aria-pressed="false">
+                            <h3>Everything in one screen</h3>
+                            <p>Keep items together, check off what’s done, and see your progress at a glance.</p>
+                        </button>
+                        <button class="screen-card" type="button" data-screen-image="./HelpfulTipsSheet.png" data-screen-alt="Helpful tips sheet in the 1VocaList app" data-screen-caption="Helpful tips make the app’s features easy to discover." aria-pressed="false">
+                            <h3>Helpful tips</h3>
+                            <p>A quick guide makes useful gestures and features easy to discover whenever you need them.</p>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
             <!-- BUILT WITH -->
             <section class="section" id="built-with" aria-labelledby="technologyTitle">
                 <div class="section-head">
@@ -1532,12 +1611,10 @@ ASSETS (same directory)
     </div>
 
     <script>
-        /* 1. AppAppearance Switcher (Auto / Light / Dark) syncing CSS + icon/badge assets */
+        /* 1. AppAppearance Switcher (Auto / Light / Dark) syncing CSS + badge assets */
         (function () {
             var root = document.documentElement;
             var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-theme-choice]'));
-            var brandSrc = document.getElementById('brandIconDark');
-            var brandImg = document.getElementById('brandIconImg');
             var storeSrc = document.getElementById('storeBadgeDark');
             var storeImg = document.getElementById('storeBadgeImg');
             var closingSrc = document.getElementById('closingStoreDark');
@@ -1545,22 +1622,16 @@ ASSETS (same directory)
 
             function syncAssets(mode) {
                 if (mode === 'dark') {
-                    if (brandSrc) brandSrc.setAttribute('media', 'all');
-                    if (brandImg) brandImg.setAttribute('src', './21.jpg');
                     if (storeSrc) storeSrc.setAttribute('media', 'all');
                     if (storeImg) storeImg.setAttribute('src', './black.svg');
                     if (closingSrc) closingSrc.setAttribute('media', 'all');
                     if (closingImg) closingImg.setAttribute('src', './black.svg');
                 } else if (mode === 'light') {
-                    if (brandSrc) brandSrc.setAttribute('media', 'not all');
-                    if (brandImg) brandImg.setAttribute('src', './20.jpg');
                     if (storeSrc) storeSrc.setAttribute('media', 'not all');
                     if (storeImg) storeImg.setAttribute('src', './white.svg');
                     if (closingSrc) closingSrc.setAttribute('media', 'not all');
                     if (closingImg) closingImg.setAttribute('src', './white.svg');
                 } else {
-                    if (brandSrc) brandSrc.setAttribute('media', '(prefers-color-scheme: dark)');
-                    if (brandImg) brandImg.setAttribute('src', './20.jpg');
                     if (storeSrc) storeSrc.setAttribute('media', '(prefers-color-scheme: dark)');
                     if (storeImg) storeImg.setAttribute('src', './white.svg');
                     if (closingSrc) closingSrc.setAttribute('media', '(prefers-color-scheme: dark)');
@@ -1590,7 +1661,27 @@ ASSETS (same directory)
     </script>
 
     <script>
-        /* 2. Mobile: tap a feature tile (.feature) to open an iOS material pop-up */
+        /* 2. Select a screen card to update the phone preview */
+        (function () {
+            var preview = document.getElementById('screenPreview');
+            var caption = document.getElementById('screenCaption');
+            var cards = Array.prototype.slice.call(document.querySelectorAll('.screen-card'));
+
+            cards.forEach(function (card) {
+                card.addEventListener('click', function () {
+                    preview.setAttribute('src', card.getAttribute('data-screen-image'));
+                    preview.setAttribute('alt', card.getAttribute('data-screen-alt'));
+                    caption.textContent = card.getAttribute('data-screen-caption');
+                    cards.forEach(function (item) {
+                        item.setAttribute('aria-pressed', item === card ? 'true' : 'false');
+                    });
+                });
+            });
+        })();
+    </script>
+
+    <script>
+        /* 3. Mobile: tap a feature tile (.feature) to open an iOS material pop-up */
         (function () {
             var mq = window.matchMedia('(max-width: 48rem)');
             var modal = document.getElementById('featureModal');
