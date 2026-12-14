@@ -678,15 +678,13 @@ THEME & DATA
 
             <div class="header-actions">
                 <nav class="site-nav" aria-label="Sections">
-                    <a href="/">Home</a>
                     <a href="#features">Features</a>
                     <a href="#screens">Screens</a>
                     <a href="#privacy">Privacy</a>
-                    <a href="#faq">Questions</a>
+                    <a href="#qa">Q&amp;A</a>
                 </nav>
 
                 <div class="appearance-switch" role="group" aria-label="Appearance">
-                    <button type="button" data-theme-choice="auto" aria-pressed="true" title="Follow system appearance">Auto</button>
                     <button type="button" data-theme-choice="light" aria-pressed="false" title="Light appearance">Light</button>
                     <button type="button" data-theme-choice="dark" aria-pressed="false" title="Dark appearance">Dark</button>
                 </div>
@@ -717,18 +715,14 @@ THEME & DATA
 
                 <div class="hero-visual">
                     <div class="phone" aria-hidden="true">
-                        <div class="phone-screen" data-mock-variant="list">
-                            <img src="./vocalistimage.png" alt="1VocaList main checklist screen on iPhone" width="1206" height="2622">
+                        <div class="phone-screen" data-mock-variant="welcome">
+                            <img src="./Welcome.png" alt="1VocaList welcome screen on iPhone" width="1206" height="2622">
                             <div class="phone-mock">
-                                <div class="mock-top"><span class="mock-title">1VocaList</span><span class="mock-pill">7 / 11</span></div>
-                                <div class="mock-bar"><span></span></div>
-                                <span class="mock-section">Priority Items</span>
-                                <div class="mock-row"><span class="mock-chip">D</span><span class="mock-lines"><span class="mock-name">Dentist</span><span class="mock-meta">Due tomorrow · 9:00 AM</span></span></div>
-                                <div class="mock-row"><span class="mock-chip">P</span><span class="mock-lines"><span class="mock-name">Pick Up Kids</span><span class="mock-meta">Due in 25 min · Mic</span></span></div>
-                                <span class="mock-section">Other Items</span>
-                                <div class="mock-row is-done"><span class="mock-chip">&#10003;</span><span class="mock-lines"><span class="mock-name">Olive Oil</span><span class="mock-meta">Completed today</span></span></div>
-                                <div class="mock-row"><span class="mock-chip">P</span><span class="mock-lines"><span class="mock-name">Potatoes</span><span class="mock-meta">Added · Local JSON</span></span></div>
-                                <div class="mock-voice">Listening · Say "done" to stop</div>
+                                <div class="mock-top"><span class="mock-title">Welcome</span><span class="mock-pill">v1.0</span></div>
+                                <div class="mock-row"><span class="mock-chip">S</span><span class="mock-lines"><span class="mock-name">Smart item entry</span><span class="mock-meta">Auto-caps &amp; 80-char limit</span></span></div>
+                                <div class="mock-row"><span class="mock-chip">V</span><span class="mock-lines"><span class="mock-name">Hands-free voice</span><span class="mock-meta">9 spoken stop phrases</span></span></div>
+                                <div class="mock-row"><span class="mock-chip">R</span><span class="mock-lines"><span class="mock-name">Lock screen reminders</span><span class="mock-meta">Up to 60 soonest items</span></span></div>
+                                <div class="mock-voice">Get Started · 1VocaList</div>
                             </div>
                         </div>
                     </div>
@@ -854,12 +848,6 @@ THEME & DATA
                             <button type="button" class="screen-card" aria-pressed="false" data-img="./HelpfulTipsSheet.png" data-variant="tips" data-caption="Helpful Tips sheet with spoken stop commands and practical details." data-alt="1VocaList Helpful Tips sheet listing the six core features and stop phrases.">
                                 <span class="mark" aria-hidden="true">4</span>
                                 <div><h3>Helpful Tips sheet</h3><p>Opened from the item field's link, pairing the six core capabilities with exact details and spoken stop commands.</p></div>
-                            </button>
-                        </li>
-                        <li>
-                            <button type="button" class="screen-card" aria-pressed="false" data-img="./vocalistimage.png" data-variant="settings" data-caption="Voice entry, priority scheduling, and Settings in one native flow." data-alt="1VocaList app overview showing voice dictation and grouped settings.">
-                                <span class="mark" aria-hidden="true">5</span>
-                                <div><h3>Voice, priorities &amp; Settings</h3><p>Hands-free listening pill, Set Priority sheet, Auto/Light/Dark appearance, live permission statuses, and legal disclosures.</p></div>
                             </button>
                         </li>
                     </ul>
@@ -1007,6 +995,48 @@ THEME & DATA
                     <a class="btn" href="#top">Back to overview</a>
                 </div>
             </section>
+            <section class="section" id="qa" aria-labelledby="qaTitle">
+                <div class="section-head">
+                    <p class="eyebrow">Q&amp;A</p>
+                    <h2 id="qaTitle">Short answers <span>to 1VocaList v1.0.</span></h2>
+                </div>
+
+                <div class="faq">
+                    <details>
+                        <summary>Does 1VocaList sync across devices with iCloud?</summary>
+                        <p>No. Version 1.0 runs in single-list mode with local JSON storage (<strong>VocaListData.json</strong>) on your iPhone, with no CloudKit sync or shared lists. Device or iCloud backups still follow your Apple Account settings.</p>
+                    </details>
+                    <details>
+                        <summary>Which spoken phrases stop hands-free voice entry?</summary>
+                        <p>Whole-utterance matches for <strong>done</strong>, <strong>stop</strong>, <strong>finish</strong>, <strong>finished</strong>, <strong>thats all</strong>, <strong>im done</strong>, <strong>all done</strong>, <strong>stop listening</strong>, and <strong>end voice input</strong> stop listening without adding an item.</p>
+                    </details>
+                    <details>
+                        <summary>When does the one-time same-day close reminder fire?</summary>
+                        <p>When an uncompleted item has a priority for today at or after 9:00 AM (and for timed items, scheduled for 9:00 AM or later), leaving the app schedules a one-time reminder ~10 seconds later; returning within ~10 seconds re-arms pending close nudges.</p>
+                    </details>
+                    <details>
+                        <summary>How many priority reminders can be pending at once?</summary>
+                        <p>1VocaList schedules up to <strong>60</strong> calendar reminders (soonest first) to stay safely within iOS's 64-pending-notification limit.</p>
+                    </details>
+                    <details>
+                        <summary>How does plural-aware duplicate protection work?</summary>
+                        <p>It compares normalized names through plausible singular forms (-oes and simple plurals) so duplicates are caught without folding words that only look plural, such as <strong>news</strong>, <strong>gas</strong>, or <strong>lens</strong>.</p>
+                    </details>
+                    <details>
+                        <summary>Does tapping a row check it off?</summary>
+                        <p>No. Completion is toggled only by the trailing circle/checkmark control so scrolling or long-pressing for Set Priority never causes accidental check-offs.</p>
+                    </details>
+                    <details>
+                        <summary>How do 4-second Undo and save-error rollback work?</summary>
+                        <p>Single-item deletes show a 4-second Undo toast that restores the row, mic badge, and pending reminder. Failed writes roll back in-memory changes and surface a standing save-error banner backed by <code>saveErrorMessage</code>.</p>
+                    </details>
+                    <details>
+                        <summary>Is 1VocaList iPhone-only, and why is there no search bar?</summary>
+                        <p>Yes, 1VocaList v1.0 targets iPhone on iOS 26.0+ and omits a search bar so every item in your single list stays immediately visible without extra chrome.</p>
+                    </details>
+                </div>
+            </section>
+
         </div>
     </main>
 
@@ -1034,23 +1064,22 @@ THEME & DATA
     </div>
 
     <script>
-        /* AppAppearance switcher (Auto / Light / Dark) */
+        /* AppAppearance switcher (Light / Dark synced with system preference) */
         (function () {
             var root = document.documentElement;
             var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-theme-choice]'));
             if (!buttons.length) return;
 
             function applyAppearance(mode) {
-                if (mode === 'light' || mode === 'dark') {
-                    root.setAttribute('data-appearance', mode);
-                } else {
-                    mode = 'auto';
-                    root.removeAttribute('data-appearance');
-                }
+                var resolved = mode === 'dark' ? 'dark' : 'light';
+                root.setAttribute('data-appearance', resolved);
                 buttons.forEach(function (btn) {
-                    btn.setAttribute('aria-pressed', btn.getAttribute('data-theme-choice') === mode ? 'true' : 'false');
+                    btn.setAttribute('aria-pressed', btn.getAttribute('data-theme-choice') === resolved ? 'true' : 'false');
                 });
             }
+
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            applyAppearance(prefersDark ? 'dark' : 'light');
 
             buttons.forEach(function (btn) {
                 btn.addEventListener('click', function () {
@@ -1074,10 +1103,44 @@ THEME & DATA
                 }
             }
 
+            function renderFallbackMock(box, variant) {
+                var mock = box.querySelector('.phone-mock');
+                if (!mock) return;
+                if (variant === 'welcome') {
+                    mock.innerHTML = '<div class="mock-top"><span class="mock-title">Welcome</span><span class="mock-pill">v1.0</span></div>' +
+                        '<div class="mock-row"><span class="mock-chip">S</span><span class="mock-lines"><span class="mock-name">Smart item entry</span><span class="mock-meta">Auto-caps &amp; 80-char limit</span></span></div>' +
+                        '<div class="mock-row"><span class="mock-chip">V</span><span class="mock-lines"><span class="mock-name">Hands-free voice</span><span class="mock-meta">9 spoken stop phrases</span></span></div>' +
+                        '<div class="mock-row"><span class="mock-chip">R</span><span class="mock-lines"><span class="mock-name">Lock screen reminders</span><span class="mock-meta">Up to 60 soonest items</span></span></div>' +
+                        '<div class="mock-voice">Get Started · 1VocaList</div>';
+                } else if (variant === 'empty') {
+                    mock.innerHTML = '<div class="mock-top"><span class="mock-title">1VocaList</span><span class="mock-pill">0 / 0</span></div>' +
+                        '<div class="mock-row"><span class="mock-chip">+</span><span class="mock-lines"><span class="mock-name">Add an item…</span><span class="mock-meta">Helpful Tips · Mic ready</span></span></div>' +
+                        '<span class="mock-section">Empty State</span>' +
+                        '<div class="mock-row"><span class="mock-chip">i</span><span class="mock-lines"><span class="mock-name">No Items Yet</span><span class="mock-meta">Type or speak to begin</span></span></div>' +
+                        '<div class="mock-voice">Tap Mic to Dictate</div>';
+                } else if (variant === 'tips') {
+                    mock.innerHTML = '<div class="mock-top"><span class="mock-title">Helpful Tips</span><span class="mock-pill">Sheet</span></div>' +
+                        '<div class="mock-row"><span class="mock-chip">1</span><span class="mock-lines"><span class="mock-name">Pause between items</span><span class="mock-meta">Hands-free dictation</span></span></div>' +
+                        '<div class="mock-row"><span class="mock-chip">2</span><span class="mock-lines"><span class="mock-name">Say "done" or "stop"</span><span class="mock-meta">Whole-utterance stop</span></span></div>' +
+                        '<div class="mock-row"><span class="mock-chip">3</span><span class="mock-lines"><span class="mock-name">Long-press for priority</span><span class="mock-meta">Date &amp; optional time</span></span></div>' +
+                        '<div class="mock-voice">Done</div>';
+                } else {
+                    mock.innerHTML = '<div class="mock-top"><span class="mock-title">1VocaList</span><span class="mock-pill">7 / 11</span></div>' +
+                        '<div class="mock-bar"><span></span></div>' +
+                        '<span class="mock-section">Priority Items</span>' +
+                        '<div class="mock-row"><span class="mock-chip">D</span><span class="mock-lines"><span class="mock-name">Dentist</span><span class="mock-meta">Due tomorrow · 9:00 AM</span></span></div>' +
+                        '<div class="mock-row is-done"><span class="mock-chip">&#10003;</span><span class="mock-lines"><span class="mock-name">Olive Oil</span><span class="mock-meta">Completed today</span></span></div>' +
+                        '<div class="mock-voice">Listening · Say "done" to stop</div>';
+                }
+            }
+
             document.querySelectorAll('.phone-screen').forEach(function (box) {
                 var img = box.querySelector('img');
                 if (!img) return;
-                function markFallback() { box.classList.add('is-fallback'); }
+                function markFallback() {
+                    renderFallbackMock(box, box.getAttribute('data-mock-variant') || 'list');
+                    box.classList.add('is-fallback');
+                }
                 function clearFallback() { box.classList.remove('is-fallback'); }
                 img.addEventListener('error', markFallback);
                 img.addEventListener('load', function () {
