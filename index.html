@@ -12,7 +12,7 @@ DESIGN SYSTEM SOURCE
   - Native iOS 26+ grouped surfaces (systemGroupedBackground,
     secondarySystemGroupedBackground, tertiarySystemFill, separator).
   - Semantic system colours (accent / vocaListMicBlue, success, warning, danger)
-    with automatic Light and Dark mode plus an Auto / Light / Dark switcher.
+    with automatic Light and Dark mode plus a Light / Dark switcher.
   - Continuous 12pt card radius, 10pt field radius, 8pt chip radius, 44pt tap
     targets, and Dynamic Type / SF Pro typography.
 
@@ -309,21 +309,13 @@ ASSETS (same directory)
             color: var(--accent);
             background: var(--accent-soft);
         }
-        .site-nav a.nav-home {
-            background: var(--accent);
-            color: var(--on-accent);
-        }
-        .site-nav a.nav-home:hover {
-            background: var(--accent-strong);
-            color: var(--on-accent);
-        }
         .site-nav a svg {
             width: 0.95rem;
             height: 0.95rem;
             flex-shrink: 0;
         }
 
-        /* Native iOS Segmented Control for AppAppearance (Auto / Light / Dark) */
+        /* Native iOS Segmented Control for Light / Dark appearance */
         .appearance-switch {
             display: inline-flex;
             align-items: center;
@@ -498,14 +490,17 @@ ASSETS (same directory)
         }
         .screens-layout {
             display: grid;
-            grid-template-columns: minmax(13rem, 0.72fr) minmax(0, 1.28fr);
+            grid-template-columns: minmax(13rem, 0.78fr) minmax(0, 1.22fr);
             align-items: center;
             gap: clamp(1.5rem, 5vw, 4.5rem);
         }
         .screens-phone .phone { width: min(17rem, 100%); }
         .screen-list { display: grid; gap: 0.75rem; }
         .screen-card {
-            display: block;
+            display: grid;
+            grid-template-columns: 2rem minmax(0, 1fr);
+            align-items: center;
+            column-gap: 0.8rem;
             width: 100%;
             min-height: var(--tap-target);
             padding: 1rem 1.15rem;
@@ -524,12 +519,27 @@ ASSETS (same directory)
             border-color: var(--accent);
             background: var(--accent-soft);
         }
+        .screen-number {
+            grid-column: 1;
+            grid-row: 1 / span 2;
+            display: grid;
+            place-items: center;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            background: var(--surface-alt);
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
         .screen-card h3 {
+            grid-column: 2;
             font-size: 1rem;
             font-weight: 680;
             line-height: 1.35;
         }
         .screen-card p {
+            grid-column: 2;
             margin-block-start: 0.3rem;
             color: var(--text-secondary);
             font-size: 0.88rem;
@@ -1077,10 +1087,6 @@ ASSETS (same directory)
                 border: 0.5px solid var(--separator);
                 background: var(--card);
             }
-            .site-nav a.nav-home {
-                background: var(--accent);
-                border-color: transparent;
-            }
             html { scroll-padding-top: 8.25rem; }
             .section { scroll-margin-top: 7.75rem; }
 
@@ -1173,7 +1179,6 @@ ASSETS (same directory)
                 background: Canvas;
                 color: CanvasText;
             }
-            .nav-home { border: 1px solid ButtonText; }
         }
         @media print {
             body { background: #fff; color: #000; }
@@ -1203,22 +1208,15 @@ ASSETS (same directory)
 
             <div class="header-controls">
                 <nav class="site-nav" aria-label="Sections">
-                    <a class="nav-home" href="./index.html#vocaListProject">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="m3 12 9-9 9 9M5 10v10h5v-6h4v6h5V10"/>
-                        </svg>
-                        <span>Home</span>
-                    </a>
                     <a href="#features">Features</a>
                     <a href="#screens">Screens</a>
                     <a href="#built-with">Built With</a>
                     <a href="#privacy-policy">Privacy</a>
                 </nav>
 
-                <!-- AppAppearance Switcher (Auto / Light / Dark from AppThemeSupport.swift) -->
+                <!-- Light / Dark appearance switcher -->
                 <div class="appearance-switch" role="group" aria-label="Appearance">
-                    <button type="button" data-theme-choice="auto" aria-pressed="true" title="Follow system appearance">Auto</button>
-                    <button type="button" data-theme-choice="light" aria-pressed="false" title="Light appearance">Light</button>
+                    <button type="button" data-theme-choice="light" aria-pressed="true" title="Light appearance">Light</button>
                     <button type="button" data-theme-choice="dark" aria-pressed="false" title="Dark appearance">Dark</button>
                 </div>
             </div>
@@ -1414,7 +1412,7 @@ ASSETS (same directory)
             <section class="section" id="screens" aria-labelledby="screensTitle">
                 <div class="section-head">
                     <p class="eyebrow">The Screens</p>
-                    <h2 id="screensTitle">A closer look at <span>1VocaList.</span></h2>
+                    <h2 id="screensTitle">A closer look at<br><span>1VocaList.</span></h2>
                     <p>Explore the welcoming setup, thoughtful empty state, focused list view, and helpful guidance. Choose a card to preview it on the phone.</p>
                 </div>
 
@@ -1430,18 +1428,22 @@ ASSETS (same directory)
 
                     <div class="screen-list" aria-label="Choose an app screen">
                         <button class="screen-card" type="button" data-screen-image="./Welcome.png" data-screen-alt="Welcome screen of the 1VocaList app" data-screen-caption="A friendly introduction to getting started with 1VocaList." aria-pressed="true">
+                            <span class="screen-number" aria-hidden="true">1</span>
                             <h3>Welcome</h3>
                             <p>Meet a simpler way to manage everyday lists, with a clear introduction to the app.</p>
                         </button>
                         <button class="screen-card" type="button" data-screen-image="./EmptyView.png" data-screen-alt="Empty view screen of the 1VocaList app" data-screen-caption="A calm empty state with a clear next step for creating your first list." aria-pressed="false">
+                            <span class="screen-number" aria-hidden="true">2</span>
                             <h3>Start with a clean slate</h3>
                             <p>The empty view gives new users a calm, uncluttered starting point and an obvious next step.</p>
                         </button>
                         <button class="screen-card" type="button" data-screen-image="./OneScreen.png" data-screen-alt="List screen of the 1VocaList app" data-screen-caption="Keep items organized and progress easy to see in one focused list." aria-pressed="false">
+                            <span class="screen-number" aria-hidden="true">3</span>
                             <h3>Everything in one screen</h3>
                             <p>Keep items together, check off what’s done, and see your progress at a glance.</p>
                         </button>
                         <button class="screen-card" type="button" data-screen-image="./HelpfulTipsSheet.png" data-screen-alt="Helpful tips sheet in the 1VocaList app" data-screen-caption="Helpful tips make the app’s features easy to discover." aria-pressed="false">
+                            <span class="screen-number" aria-hidden="true">4</span>
                             <h3>Helpful tips</h3>
                             <p>A quick guide makes useful gestures and features easy to discover whenever you need them.</p>
                         </button>
@@ -1611,7 +1613,7 @@ ASSETS (same directory)
     </div>
 
     <script>
-        /* 1. AppAppearance Switcher (Auto / Light / Dark) syncing CSS + badge assets */
+        /* 1. Light / Dark appearance switcher syncing CSS + badge assets */
         (function () {
             var root = document.documentElement;
             var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-theme-choice]'));
@@ -1619,6 +1621,8 @@ ASSETS (same directory)
             var storeImg = document.getElementById('storeBadgeImg');
             var closingSrc = document.getElementById('closingStoreDark');
             var closingImg = document.getElementById('closingStoreImg');
+            var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+            var userSelectedAppearance = false;
 
             function syncAssets(mode) {
                 if (mode === 'dark') {
@@ -1631,20 +1635,13 @@ ASSETS (same directory)
                     if (storeImg) storeImg.setAttribute('src', './white.svg');
                     if (closingSrc) closingSrc.setAttribute('media', 'not all');
                     if (closingImg) closingImg.setAttribute('src', './white.svg');
-                } else {
-                    if (storeSrc) storeSrc.setAttribute('media', '(prefers-color-scheme: dark)');
-                    if (storeImg) storeImg.setAttribute('src', './white.svg');
-                    if (closingSrc) closingSrc.setAttribute('media', '(prefers-color-scheme: dark)');
-                    if (closingImg) closingImg.setAttribute('src', './white.svg');
                 }
             }
 
-            function applyAppearance(mode) {
-                if (mode === 'light' || mode === 'dark') {
+            function applyAppearance(mode, explicit) {
+                if (explicit) {
+                    userSelectedAppearance = true;
                     root.setAttribute('data-appearance', mode);
-                } else {
-                    mode = 'auto';
-                    root.removeAttribute('data-appearance');
                 }
                 buttons.forEach(function (btn) {
                     btn.setAttribute('aria-pressed', btn.getAttribute('data-theme-choice') === mode ? 'true' : 'false');
@@ -1654,9 +1651,23 @@ ASSETS (same directory)
 
             buttons.forEach(function (btn) {
                 btn.addEventListener('click', function () {
-                    applyAppearance(btn.getAttribute('data-theme-choice'));
+                    applyAppearance(btn.getAttribute('data-theme-choice'), true);
                 });
             });
+
+            applyAppearance(systemDark && systemDark.matches ? 'dark' : 'light', false);
+            if (systemDark) {
+                var updateSystemAppearance = function (event) {
+                    if (!userSelectedAppearance) {
+                        applyAppearance(event.matches ? 'dark' : 'light', false);
+                    }
+                };
+                if (systemDark.addEventListener) {
+                    systemDark.addEventListener('change', updateSystemAppearance);
+                } else if (systemDark.addListener) {
+                    systemDark.addListener(updateSystemAppearance);
+                }
+            }
         })();
     </script>
 
