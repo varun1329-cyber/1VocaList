@@ -3,24 +3,21 @@
 <head>
 <!--
 ==============================================================================
-PROJECT : 1VocaList — Independent iOS Developer App Showcase
+PROJECT : 1VocaList — Independent iOS Developer App Website (Preview)
 FILE    : index.html  (single file: HTML + CSS + vanilla JS, no build step)
 AUTHOR  : Varun Patel (varun1329@icloud.com)
 
-DESIGN SYSTEM SOURCE
-  Mirrors AppTheme.swift, AppThemeSupport.swift, and VocaListTheme.swift:
-  - Native iOS 26+ grouped surfaces (systemGroupedBackground,
-    secondarySystemGroupedBackground, tertiarySystemFill, separator).
-  - Semantic system colours (accent / vocaListMicBlue, success, warning, danger)
-    with automatic Light and Dark mode plus an Auto / Light / Dark switcher.
-  - Continuous 12pt card radius, 10pt field radius, 8pt chip radius, 44pt tap
-    targets, and Dynamic Type / SF Pro typography.
+LAYOUT & BEHAVIOR
+  Matches the Trips-Manager layout structure, responsive breakpoints,
+  swipeable mobile nav pills, side-by-side screen switcher, and mobile
+  tap-to-open card modal.
 
-ASSETS (same directory)
-  ./18.png             App icon
-  ./vocalistimage.png   Main 1VocaList app screenshot
-  ./white.svg          App Store badge (light appearance)
-  ./black.svg          App Store badge (dark appearance)
+THEME & DATA
+  Preserves 1VocaList's native iOS Light / Dark / Auto theme tokens and
+  1VocaList v1.0 (build 1.0) documentation facts: iPhone only, iOS 26.0+,
+  single-list mode, local JSON persistence (VocaListData.json), 60-reminder
+  cap, plural-aware duplicates, 4s Undo, save-error banner, and no CloudKit
+  sync or tracking.
 ==============================================================================
 -->
     <meta charset="UTF-8">
@@ -28,164 +25,96 @@ ASSETS (same directory)
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-    <meta name="description" content="1VocaList: a fast, private list manager for iPhone and iPad with continuous voice entry, smart duplicate protection, and iCloud sharing.">
+    <meta name="description" content="1VocaList is a focused, private checklist app for iPhone with typed and hands-free voice entry, priority reminders, duplicate protection, and local JSON storage.">
     <meta name="author" content="Varun Patel">
-    <title>1VocaList — Features, Technology &amp; Privacy Policy</title>
+    <title>1VocaList — Focused Checklist for iPhone</title>
     <link rel="icon" href="./18.png" type="image/png">
     <style>
-        /* ====================================================================
-           1. APP THEME TOKENS (AppTheme.swift / AppThemeSupport.swift)
-           ==================================================================== */
+        /* 1. TOKENS - 1VocaList Light / Dark / Auto theme */
         :root {
             color-scheme: light dark;
-
-            /* Surfaces (Light Mode - UIKit Semantic System Colours) */
-            --canvas: #f2f2f7;                    /* systemGroupedBackground */
-            --base-bg: #ffffff;                   /* systemBackground */
-            --card: #ffffff;                      /* secondarySystemGroupedBackground */
-            --card-translucent: rgba(255, 255, 255, 0.88);
-            --raised-bg: #f2f2f7;                 /* secondarySystemBackground */
-            --surface-alt: rgba(118, 118, 128, 0.12); /* tertiarySystemFill */
-            --field-fill: rgba(118, 118, 128, 0.12);
-            --separator: rgba(60, 60, 67, 0.18);  /* UIColor.separator */
-            --header-bg: rgba(242, 242, 247, 0.86);
-
-            /* Text */
-            --text-primary: #000000;
-            --text-secondary: rgba(60, 60, 67, 0.68);
-            --text-tertiary: rgba(60, 60, 67, 0.36);
-
-            /* Brand & Semantic Colours (vocaListMicBlue -> AppTheme.Colors.accent) */
+            --page: #f2f2f7;
+            --card: rgba(255, 255, 255, 0.90);
+            --card-solid: #ffffff;
+            --text: #000000;
+            --muted: rgba(60, 60, 67, 0.68);
             --accent: #007aff;
             --accent-strong: #005ec4;
-            --on-accent: #ffffff;
-            --accent-soft: rgba(0, 122, 255, 0.12);
-
+            --accent-tint: rgba(0, 122, 255, 0.12);
             --success: #34c759;
-            --success-soft: rgba(52, 199, 89, 0.14);
+            --success-tint: rgba(52, 199, 89, 0.14);
             --warning: #ff9500;
-            --warning-soft: rgba(255, 149, 0, 0.14);
-            --danger: #ff3b30;
-
-            /* Welcome Backdrop Ambient Glow (AppTheme.Colors.welcomeGlow*) */
+            --warning-tint: rgba(255, 149, 0, 0.14);
+            --surface-alt: rgba(118, 118, 128, 0.14);
             --glow-accent: rgba(0, 122, 255, 0.12);
             --glow-success: rgba(52, 199, 89, 0.09);
-
-            /* Shadows (AppTheme.Shadows) */
-            --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.04);
-            --shadow-capsule: 0 4px 16px rgba(0, 0, 0, 0.14);
-            --shadow-toast: 0 2px 8px rgba(0, 0, 0, 0.10);
-
-            /* Corner Radii (AppTheme.Radius) */
-            --radius-sm: 8px;
-            --radius-md: 10px;
-            --radius-lg: 12px;
-            --radius-xl: 16px;
-            --radius-pill: 999px;
-
-            /* Spacing & Tap Targets (AppTheme.Spacing & AppTheme.Size) */
-            --tap-target: 44px;
-            --gutter: clamp(1rem, 4.5vw, 3.5rem);
+            --border: rgba(60, 60, 67, 0.18);
+            --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 14px 36px rgba(0, 0, 0, 0.06);
+            --radius: clamp(16px, 2vw, 22px);
+            --gutter: clamp(1rem, 5vw, 4rem);
             --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
         }
 
-        /* Dark Mode via System Preference */
         @media (prefers-color-scheme: dark) {
             :root:not([data-appearance="light"]) {
-                --canvas: #000000;
-                --base-bg: #000000;
-                --card: #1c1c1e;
-                --card-translucent: rgba(28, 28, 30, 0.88);
-                --raised-bg: #2c2c2e;
-                --surface-alt: rgba(118, 118, 128, 0.24);
-                --field-fill: rgba(118, 118, 128, 0.24);
-                --separator: rgba(84, 84, 88, 0.45);
-                --header-bg: rgba(0, 0, 0, 0.84);
-
-                --text-primary: #ffffff;
-                --text-secondary: rgba(235, 235, 245, 0.65);
-                --text-tertiary: rgba(235, 235, 245, 0.35);
-
+                --page: #000000;
+                --card: rgba(28, 28, 30, 0.92);
+                --card-solid: #1c1c1e;
+                --text: #ffffff;
+                --muted: rgba(235, 235, 245, 0.65);
                 --accent: #0a84ff;
                 --accent-strong: #409cff;
-                --accent-soft: rgba(10, 132, 255, 0.16);
-
+                --accent-tint: rgba(10, 132, 255, 0.18);
                 --success: #30d158;
-                --success-soft: rgba(48, 209, 88, 0.16);
+                --success-tint: rgba(48, 209, 88, 0.16);
                 --warning: #ff9f0a;
-                --warning-soft: rgba(255, 159, 10, 0.16);
-                --danger: #ff453a;
-
+                --warning-tint: rgba(255, 159, 10, 0.16);
+                --surface-alt: rgba(118, 118, 128, 0.26);
                 --glow-accent: rgba(10, 132, 255, 0.14);
                 --glow-success: rgba(48, 209, 88, 0.10);
-
-                --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.45);
-                --shadow-capsule: 0 6px 20px rgba(0, 0, 0, 0.55);
-                --shadow-toast: 0 4px 12px rgba(0, 0, 0, 0.45);
+                --border: rgba(84, 84, 88, 0.48);
+                --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 18px 44px rgba(0, 0, 0, 0.45);
             }
         }
 
-        /* Explicit Dark Mode Override via AppAppearance Switcher */
         :root[data-appearance="dark"] {
             color-scheme: dark;
-            --canvas: #000000;
-            --base-bg: #000000;
-            --card: #1c1c1e;
-            --card-translucent: rgba(28, 28, 30, 0.88);
-            --raised-bg: #2c2c2e;
-            --surface-alt: rgba(118, 118, 128, 0.24);
-            --field-fill: rgba(118, 118, 128, 0.24);
-            --separator: rgba(84, 84, 88, 0.45);
-            --header-bg: rgba(0, 0, 0, 0.84);
-
-            --text-primary: #ffffff;
-            --text-secondary: rgba(235, 235, 245, 0.65);
-            --text-tertiary: rgba(235, 235, 245, 0.35);
-
+            --page: #000000;
+            --card: rgba(28, 28, 30, 0.92);
+            --card-solid: #1c1c1e;
+            --text: #ffffff;
+            --muted: rgba(235, 235, 245, 0.65);
             --accent: #0a84ff;
             --accent-strong: #409cff;
-            --accent-soft: rgba(10, 132, 255, 0.16);
-
+            --accent-tint: rgba(10, 132, 255, 0.18);
             --success: #30d158;
-            --success-soft: rgba(48, 209, 88, 0.16);
+            --success-tint: rgba(48, 209, 88, 0.16);
             --warning: #ff9f0a;
-            --warning-soft: rgba(255, 159, 10, 0.16);
-            --danger: #ff453a;
-
+            --warning-tint: rgba(255, 159, 10, 0.16);
+            --surface-alt: rgba(118, 118, 128, 0.26);
             --glow-accent: rgba(10, 132, 255, 0.14);
             --glow-success: rgba(48, 209, 88, 0.10);
-
-            --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.45);
-            --shadow-capsule: 0 6px 20px rgba(0, 0, 0, 0.55);
-            --shadow-toast: 0 4px 12px rgba(0, 0, 0, 0.45);
+            --border: rgba(84, 84, 88, 0.48);
+            --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 18px 44px rgba(0, 0, 0, 0.45);
         }
 
-        :root[data-appearance="light"] {
-            color-scheme: light;
-        }
+        :root[data-appearance="light"] { color-scheme: light; }
 
-        /* ====================================================================
-           2. BASE & RESET
-           ==================================================================== */
+        /* 2. BASE */
         *, *::before, *::after { box-sizing: border-box; }
-        html {
-            scroll-behavior: smooth;
-            -webkit-text-size-adjust: 100%;
-            text-size-adjust: 100%;
-            scroll-padding-top: 6rem;
-        }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 6rem; }
         body {
             margin: 0;
             min-height: 100vh;
             min-height: 100dvh;
             overflow-x: hidden;
-            color: var(--text-primary);
+            color: var(--text);
             font: 400 1rem/1.6 var(--font);
             overflow-wrap: break-word;
             background:
                 radial-gradient(ellipse 52% 38% at 10% 2%, var(--glow-accent), transparent 68%),
                 radial-gradient(ellipse 48% 36% at 90% 8%, var(--glow-success), transparent 68%),
-                var(--canvas);
+                var(--page);
             background-attachment: fixed;
             -webkit-font-smoothing: antialiased;
         }
@@ -193,948 +122,500 @@ ASSETS (same directory)
         ul, ol { padding: 0; list-style: none; }
         img { display: block; max-width: 100%; height: auto; }
         a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
-
         .wrap {
-            width: 100%;
-            max-width: 68rem;
-            margin-inline: auto;
+            width: 100%; max-width: 72rem; margin-inline: auto;
             padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
         }
-
         .skip-link {
-            position: fixed;
-            inset-block-start: 0.75rem;
-            inset-inline-start: 0.75rem;
-            z-index: 100;
-            min-height: var(--tap-target);
-            display: inline-flex;
-            align-items: center;
-            padding: 0.65rem 1rem;
-            border-radius: var(--radius-md);
-            background: var(--accent);
-            color: var(--on-accent);
-            font-size: 0.875rem;
-            font-weight: 600;
-            transform: translateY(-200%);
-            transition: transform 0.18s ease-out;
+            position: fixed; inset-block-start: 0.75rem; inset-inline-start: 0.75rem; z-index: 100;
+            padding: 0.7rem 1rem; border-radius: 12px; background: var(--accent); color: #fff;
+            font-size: 0.875rem; font-weight: 600; transform: translateY(-180%);
+            transition: transform 0.18s;
         }
         .skip-link:focus { transform: none; }
 
-        /* ====================================================================
-           3. STICKY HEADER & APPEARANCE CONTROL
-           ==================================================================== */
+        /* 3. HEADER */
         .site-header {
-            position: sticky;
-            inset-block-start: 0;
-            z-index: 30;
+            position: sticky; inset-block-start: 0; z-index: 30;
             padding-block-start: env(safe-area-inset-top);
-            border-block-end: 0.5px solid var(--separator);
-            background: var(--header-bg);
+            border-block-end: 1px solid var(--border);
+            background: color-mix(in srgb, var(--page) 88%, transparent);
             -webkit-backdrop-filter: saturate(180%) blur(20px);
             backdrop-filter: saturate(180%) blur(20px);
         }
         .header-in {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.4rem 0.75rem;
-            min-height: 4.25rem;
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 0.25rem 0.75rem; min-height: 4.25rem;
         }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            min-width: 0;
-            min-height: var(--tap-target);
-            border-radius: var(--radius-lg);
-            padding-block: 0.35rem;
+        .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; border-radius: 14px; padding-block: 0.4rem; }
+        .brand-mark {
+            width: 2.6rem; height: 2.6rem; flex: 0 0 2.6rem;
+            border-radius: 0.8rem; overflow: hidden;
+            box-shadow: 0 6px 16px rgba(0, 122, 255, 0.20);
+            background: var(--card-solid); border: 1px solid var(--border);
+            display: grid; place-items: center;
         }
-        .brand-icon {
-            width: 2.6rem;
-            height: 2.6rem;
-            flex: 0 0 2.6rem;
-            overflow: hidden;
-            border: 0.5px solid var(--separator);
-            border-radius: var(--radius-md);
-            background: var(--card);
-            box-shadow: var(--shadow-toast);
-        }
-        .brand-icon img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .brand-name {
-            display: block;
-            font-size: 1.05rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            line-height: 1.2;
-        }
-        .brand-role {
-            display: block;
-            margin-block-start: 0.1rem;
-            color: var(--text-secondary);
-            font-size: 0.74rem;
-            font-weight: 500;
-        }
-
-        .header-controls {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .site-nav {
-            display: flex;
-            align-items: center;
-            gap: 0.25rem;
-        }
+        .brand-mark img { width: 100%; height: 100%; object-fit: cover; }
+        .brand-mark[data-fallback="true"] img { display: none; }
+        .brand-fallback-svg { display: none; width: 1.45rem; height: 1.45rem; color: var(--accent); }
+        .brand-mark[data-fallback="true"] .brand-fallback-svg { display: block; }
+        .brand-name { display: block; font-size: 1.02rem; font-weight: 750; letter-spacing: -0.02em; line-height: 1.2; }
+        .brand-role { display: block; margin-block-start: 0.1rem; color: var(--muted); font-size: 0.72rem; font-weight: 500; }
+        .header-actions { display: flex; align-items: center; gap: 0.5rem; }
+        .site-nav { display: flex; align-items: center; gap: 0.25rem; }
         .site-nav a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.35rem;
-            min-height: var(--tap-target);
-            padding: 0.45rem 0.85rem;
-            border-radius: var(--radius-pill);
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            font-weight: 600;
-            white-space: nowrap;
-            transition: background-color 0.15s ease-out, color 0.15s ease-out;
+            padding: 0.5rem 0.8rem; border-radius: 999px;
+            color: var(--muted); font-size: 0.86rem; font-weight: 600; white-space: nowrap;
+            transition: background-color 0.2s, color 0.2s;
         }
-        .site-nav a:hover {
-            color: var(--accent);
-            background: var(--accent-soft);
-        }
-        .site-nav a.nav-home {
-            background: var(--accent);
-            color: var(--on-accent);
-        }
-        .site-nav a.nav-home:hover {
-            background: var(--accent-strong);
-            color: var(--on-accent);
-        }
-        .site-nav a svg {
-            width: 0.95rem;
-            height: 0.95rem;
-            flex-shrink: 0;
-        }
-
-        /* Native iOS Segmented Control for AppAppearance (Auto / Light / Dark) */
+        .site-nav a:hover { color: var(--accent-strong); background: var(--accent-tint); }
         .appearance-switch {
-            display: inline-flex;
-            align-items: center;
-            padding: 2px;
-            border-radius: var(--radius-pill);
-            background: var(--surface-alt);
-            border: 0.5px solid var(--separator);
+            display: inline-flex; align-items: center; padding: 2px;
+            border-radius: 999px; border: 1px solid var(--border); background: var(--surface-alt);
         }
         .appearance-switch button {
-            appearance: none;
-            -webkit-appearance: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.28rem;
-            min-height: 2rem;
-            padding: 0.25rem 0.62rem;
-            border: 0;
-            border-radius: var(--radius-pill);
-            background: transparent;
-            color: var(--text-secondary);
-            font: 600 0.75rem/1 var(--font);
-            cursor: pointer;
-            transition: background-color 0.15s ease-out, color 0.15s ease-out, box-shadow 0.15s ease-out;
+            appearance: none; -webkit-appearance: none;
+            min-height: 1.9rem; padding: 0.25rem 0.6rem;
+            border: 0; border-radius: 999px; background: transparent;
+            color: var(--muted); font: 600 0.74rem/1 var(--font); cursor: pointer;
+            transition: background-color 0.18s, color 0.18s;
         }
         .appearance-switch button[aria-pressed="true"] {
-            background: var(--card);
-            color: var(--text-primary);
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
-        }
-        .appearance-switch button svg {
-            width: 0.85rem;
-            height: 0.85rem;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
+            background: var(--card-solid); color: var(--text);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
         }
 
-        /* ====================================================================
-           4. HERO & APP STORE CALL TO ACTION
-           ==================================================================== */
+        /* 4. HERO */
         .hero {
             display: grid;
-            grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.82fr);
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.85fr);
             align-items: center;
-            gap: clamp(2rem, 6vw, 4.25rem);
-            padding-block: clamp(2rem, 5.5vw, 4.5rem) clamp(2.5rem, 6.5vw, 5.25rem);
+            gap: clamp(2rem, 6vw, 4.5rem);
+            padding-block: clamp(2rem, 6vw, 5rem) clamp(2.5rem, 7vw, 6rem);
         }
         .eyebrow {
-            color: var(--accent);
-            font-size: 0.74rem;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
+            color: var(--accent-strong); font-size: 0.74rem; font-weight: 750;
+            letter-spacing: 0.16em; text-transform: uppercase;
         }
         h1 {
-            max-width: 14ch;
-            margin-block-start: 0.75rem;
-            font-size: clamp(2.35rem, 5vw + 0.5rem, 4.25rem);
-            font-weight: 800;
-            letter-spacing: -0.045em;
-            line-height: 1.04;
+            max-width: 14ch; margin-block-start: 0.8rem;
+            font-size: clamp(2.35rem, 5.4vw + 0.5rem, 4.6rem);
+            font-weight: 800; letter-spacing: -0.055em; line-height: 1;
             text-wrap: balance;
         }
         h1 span { color: var(--accent); }
         .lead {
-            max-width: 34rem;
-            margin-block-start: 1.15rem;
-            color: var(--text-secondary);
-            font-size: clamp(1rem, 0.55vw + 0.9rem, 1.15rem);
-            line-height: 1.68;
+            max-width: 34rem; margin-block-start: 1.25rem;
+            color: var(--muted); font-size: clamp(1rem, 0.6vw + 0.88rem, 1.18rem);
+            line-height: 1.7;
         }
         .tagline {
-            max-width: 32rem;
-            margin-block-start: 0.85rem;
-            color: var(--text-primary);
-            font-size: 0.94rem;
-            font-weight: 600;
+            max-width: 32rem; margin-block-start: 0.9rem;
+            color: var(--accent-strong); font-size: 0.92rem; font-weight: 650;
         }
-        .chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-            margin-block-start: 1.3rem;
-        }
+        .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-block-start: 1.35rem; }
         .chips li {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            padding: 0.4rem 0.78rem;
-            border: 0.5px solid var(--separator);
-            border-radius: var(--radius-pill);
-            background: var(--card);
-            color: var(--text-secondary);
-            font-size: 0.79rem;
-            font-weight: 550;
-            box-shadow: var(--shadow-toast);
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            padding: 0.38rem 0.75rem; border: 1px solid var(--border); border-radius: 999px;
+            background: var(--card); color: var(--muted); font-size: 0.78rem; font-weight: 550;
         }
-        .dot {
-            width: 0.45rem;
-            height: 0.45rem;
-            border-radius: 50%;
-            background: var(--accent);
-            flex-shrink: 0;
+        .chips li::before { content: ""; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--accent); }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-block-start: 1.7rem; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+            min-height: 3rem; padding: 0.65rem 1.3rem;
+            border: 1px solid transparent; border-radius: 999px;
+            background: var(--accent); color: #fff;
+            font-size: 0.9rem; font-weight: 650; text-align: center;
+            transition: background-color 0.2s, transform 0.15s;
         }
-        .dot-green { background: var(--success); }
-        .dot-orange { background: var(--warning); }
+        .btn:hover { background: var(--accent-strong); }
+        .btn:active { transform: scale(0.97); }
+        .btn-ghost { background: var(--card); border-color: var(--border); color: var(--text); }
+        .btn-ghost:hover { background: var(--accent-tint); }
+        .release-note { margin-block-start: 0.9rem; color: var(--muted); font-size: 0.76rem; line-height: 1.5; }
 
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.85rem 1rem;
-            margin-block-start: 1.65rem;
-        }
-        .store-link {
-            display: inline-flex;
-            align-items: center;
-            min-height: var(--tap-target);
-            border-radius: var(--radius-md);
-            transition: transform 0.15s ease-out, opacity 0.15s ease-out;
-        }
-        .store-link:hover { opacity: 0.92; }
-        .store-link:active { transform: scale(0.98); }
-        .store-link img {
-            width: auto;
-            height: 3.15rem;
-            max-width: 100%;
-        }
-        .release-note {
-            margin-block-start: 0.85rem;
-            color: var(--text-secondary);
-            font-size: 0.78rem;
-            line-height: 1.5;
-        }
-
-        .hero-visual {
-            position: relative;
-            display: grid;
-            justify-items: center;
-            min-width: 0;
-        }
+        .hero-visual { position: relative; display: grid; justify-items: center; gap: 0; min-width: 0; }
         .phone {
-            position: relative;
-            width: min(16.25rem, 66vw);
+            position: relative; width: min(15rem, 62vw);
             margin: 0 auto;
-            padding: 0.5rem;
-            border-radius: 2.35rem;
-            background: #111113;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18), 0 24px 48px rgba(0, 0, 0, 0.26);
+            padding: 0.4rem; border-radius: 2.1rem;
+            background: #0d1012;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 2px 3px rgba(0, 0, 0, 0.16), 0 18px 40px rgba(0, 0, 0, 0.28);
         }
         .phone-screen {
-            overflow: hidden;
-            border-radius: 1.9rem;
-            background: var(--base-bg);
-            aspect-ratio: 9 / 19.5;
+            position: relative; overflow: hidden;
+            border-radius: 1.75rem; background: var(--card-solid);
+            aspect-ratio: 1206 / 2622;
         }
-        .phone-screen img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+        .phone-screen img { width: 100%; height: 100%; object-fit: cover; }
+        .phone-screen.is-fallback img { display: none; }
+        .phone-mock {
+            display: none; width: 100%; height: 100%;
+            padding: 1rem 0.85rem; flex-direction: column; gap: 0.65rem;
+            background: var(--page); color: var(--text);
         }
-        .art-caption {
-            margin-block-start: 0.8rem;
-            max-width: 18rem;
-            color: var(--text-secondary);
-            font-size: 0.76rem;
-            text-align: center;
+        .phone-screen.is-fallback .phone-mock { display: flex; }
+        .mock-top {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0.35rem 0.45rem; border-radius: 0.75rem;
+            background: var(--card-solid); border: 1px solid var(--border);
         }
-        .screens-layout {
-            display: grid;
-            grid-template-columns: minmax(13rem, 0.72fr) minmax(0, 1.28fr);
-            align-items: center;
-            gap: clamp(1.5rem, 5vw, 4.5rem);
+        .mock-title { font-size: 0.72rem; font-weight: 750; letter-spacing: -0.01em; }
+        .mock-pill {
+            padding: 0.16rem 0.45rem; border-radius: 999px;
+            background: var(--accent-tint); color: var(--accent-strong);
+            font-size: 0.6rem; font-weight: 700;
         }
-        .screens-phone .phone { width: min(17rem, 100%); }
-        .screen-list { display: grid; gap: 0.75rem; }
-        .screen-card {
-            display: block;
-            width: 100%;
-            min-height: var(--tap-target);
-            padding: 1rem 1.15rem;
-            border: 1px solid var(--separator);
-            border-radius: var(--radius-xl);
-            background: var(--card);
-            color: var(--text-primary);
-            font: inherit;
-            text-align: start;
-            cursor: pointer;
-            box-shadow: var(--shadow-card);
-            transition: border-color 0.15s ease-out, background-color 0.15s ease-out, transform 0.15s ease-out;
+        .mock-bar { height: 0.34rem; border-radius: 999px; background: var(--surface-alt); overflow: hidden; }
+        .mock-bar > span { display: block; width: 62%; height: 100%; background: var(--success); }
+        .mock-section { font-size: 0.58rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+        .mock-row {
+            display: flex; align-items: center; gap: 0.5rem;
+            padding: 0.52rem 0.55rem; border-radius: 0.75rem;
+            background: var(--card-solid); border: 1px solid var(--border);
         }
-        .screen-card:hover { transform: translateY(-1px); }
-        .screen-card[aria-pressed="true"] {
-            border-color: var(--accent);
-            background: var(--accent-soft);
+        .mock-row.is-done { background: var(--success-tint); border-color: rgba(52, 199, 89, 0.35); }
+        .mock-chip {
+            width: 1.35rem; height: 1.35rem; border-radius: 999px; flex: 0 0 1.35rem;
+            display: grid; place-items: center; font-size: 0.62rem; font-weight: 750;
+            background: var(--accent-tint); color: var(--accent-strong);
         }
-        .screen-card h3 {
-            font-size: 1rem;
-            font-weight: 680;
-            line-height: 1.35;
+        .mock-row.is-done .mock-chip { background: var(--success); color: #fff; }
+        .mock-lines { min-width: 0; flex: 1; }
+        .mock-name { display: block; font-size: 0.66rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .mock-row.is-done .mock-name { text-decoration: line-through; color: var(--muted); }
+        .mock-meta { display: block; font-size: 0.55rem; color: var(--muted); margin-top: 0.08rem; }
+        .mock-voice {
+            margin-top: auto; padding: 0.55rem 0.7rem; border-radius: 999px;
+            background: var(--accent); color: #fff; text-align: center;
+            font-size: 0.64rem; font-weight: 700;
         }
-        .screen-card p {
-            margin-block-start: 0.3rem;
-            color: var(--text-secondary);
-            font-size: 0.88rem;
-            line-height: 1.62;
-        }
+        .art-caption { margin-block-start: 0.8rem; max-width: 18rem; color: var(--muted); font-size: 0.76rem; text-align: center; }
 
-        /* ====================================================================
-           5. SECTIONS & INSET-GROUPED CARDS (AppTheme.Radius.large = 12px)
-           ==================================================================== */
-        .section {
-            padding-block: clamp(2.25rem, 5.5vw, 4.25rem);
-            border-block-start: 0.5px solid var(--separator);
-            scroll-margin-top: 5rem;
-        }
-        .section-head {
-            max-width: 42rem;
-            margin-block-end: clamp(1.1rem, 2.8vw, 1.65rem);
-        }
+        /* 5. SECTIONS AND CARDS */
+        .section { padding-block: clamp(2.25rem, 6vw, 5rem); border-block-start: 1px solid var(--border); scroll-margin-top: 5rem; }
+        .section-head { max-width: 40rem; margin-block-end: clamp(1.1rem, 3vw, 1.75rem); }
         h2 {
-            margin-block-start: 0.45rem;
-            font-size: clamp(1.6rem, 2.6vw + 0.8rem, 2.35rem);
-            font-weight: 750;
-            letter-spacing: -0.035em;
-            line-height: 1.14;
+            margin-block-start: 0.5rem;
+            font-size: clamp(1.6rem, 2.8vw + 0.8rem, 2.5rem);
+            font-weight: 780; letter-spacing: -0.035em; line-height: 1.12;
             text-wrap: balance;
         }
         h2 span { color: var(--accent); }
-        .section-head p {
-            margin-block-start: 0.65rem;
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            line-height: 1.68;
-        }
-        .card {
-            border: 0.5px solid var(--separator);
-            border-radius: var(--radius-lg);
-            background: var(--card);
-            box-shadow: var(--shadow-card);
-        }
+        .section-head p { margin-block-start: 0.7rem; color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
+        .card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
 
-        /* Tap hint (phones only) */
+        /* tap hint (phones only) */
         .tap-hint {
-            display: none;
-            align-items: center;
-            gap: 0.5rem;
-            margin-block-start: 0.8rem;
-            padding: 0.55rem 0.8rem;
-            border: 1px dashed var(--separator);
-            border-radius: var(--radius-md);
-            background: var(--accent-soft);
-            font-size: 0.8rem;
-            font-weight: 600;
-            line-height: 1.4;
+            display: none; align-items: center; gap: 0.5rem;
+            margin-block-start: 0.8rem; padding: 0.55rem 0.8rem;
+            border: 1px dashed var(--border); border-radius: 0.8rem;
+            background: var(--accent-tint);
+            font-size: 0.8rem; font-weight: 600; line-height: 1.4;
         }
-        .section-head p.tap-hint {
-            margin-block-start: 0.8rem;
-            color: var(--accent);
-            font-size: 0.8rem;
-        }
-        .tap-hint svg {
-            flex: 0 0 1rem;
-            width: 1rem;
-            height: 1rem;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
+        .section-head p.tap-hint { margin-block-start: 0.8rem; color: var(--accent-strong); font-size: 0.8rem; }
+        .tap-hint svg { flex: 0 0 1rem; width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-        /* Feature Modal (iOS Material Sheet) */
+        /* feature & detail pop-up */
         .modal {
-            position: fixed;
-            inset: 0;
-            z-index: 60;
-            display: grid;
-            place-items: center;
+            position: fixed; inset: 0; z-index: 60;
+            display: grid; place-items: center;
             padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
-            background: rgba(0, 0, 0, 0.45);
-            -webkit-backdrop-filter: blur(8px);
-            backdrop-filter: blur(8px);
+            background: rgba(0, 0, 0, 0.48);
+            -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
             animation: modal-fade 0.18s ease-out;
         }
         .modal[hidden] { display: none; }
         .modal-panel {
-            position: relative;
-            width: min(100%, 24rem);
-            max-height: 100%;
-            overflow-y: auto;
-            padding: 1.45rem 1.35rem 1.35rem;
-            border: 0.5px solid var(--separator);
-            border-radius: var(--radius-xl);
-            background: var(--card);
-            box-shadow: var(--shadow-capsule);
+            position: relative; width: min(100%, 24rem); max-height: 100%; overflow-y: auto;
+            padding: 1.5rem 1.35rem 1.35rem;
+            border: 1px solid var(--border); border-radius: 1.5rem;
+            background: var(--card-solid); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
             animation: modal-pop 0.2s cubic-bezier(0.2, 0.8, 0.3, 1);
         }
         .modal-close {
-            position: absolute;
-            inset-block-start: 0.65rem;
-            inset-inline-end: 0.65rem;
-            display: grid;
-            place-items: center;
-            width: var(--tap-target);
-            height: var(--tap-target);
-            padding: 0;
-            border: 0;
-            border-radius: var(--radius-pill);
-            background: var(--surface-alt);
-            color: var(--text-secondary);
+            position: absolute; inset-block-start: 0.7rem; inset-inline-end: 0.7rem;
+            display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0;
+            border: 0; border-radius: 50%; background: var(--accent-tint); color: var(--accent-strong);
             cursor: pointer;
         }
-        .modal-close:hover { background: var(--accent-soft); color: var(--accent); }
-        .modal-close svg {
-            width: 1.05rem;
-            height: 1.05rem;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 2.2;
-            stroke-linecap: round;
-        }
-        .modal-icon {
-            width: 3rem;
-            height: 3rem;
-            margin-block-end: 0.85rem;
-            border-radius: var(--radius-md);
-            display: grid;
-            place-items: center;
-            color: var(--m-color, var(--accent));
-            background: var(--m-bg, var(--accent-soft));
-        }
-        .modal-icon svg {
-            width: 1.55rem;
-            height: 1.55rem;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 1.8;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-        .modal-title {
-            padding-inline-end: 2.75rem;
-            font-size: 1.15rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            line-height: 1.25;
-        }
-        .modal-text {
-            margin-block-start: 0.6rem;
-            color: var(--text-secondary);
-            font-size: 0.94rem;
-            line-height: 1.7;
-        }
-        .modal-text strong {
-            color: var(--text-primary);
-            font-weight: 600;
-        }
-        .modal-hint {
-            margin-block-start: 1rem;
-            color: var(--text-tertiary);
-            font-size: 0.72rem;
-            text-align: center;
-        }
+        .modal-close:hover { background: rgba(0, 122, 255, 0.2); }
+        .modal-close svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+        .modal-icon { width: 3.2rem; height: 3.2rem; margin-block-end: 0.9rem; border-radius: 1rem; display: grid; place-items: center; color: var(--m-color, var(--accent)); background: var(--m-bg, var(--accent-tint)); }
+        .modal-icon svg { width: 1.7rem; height: 1.7rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+        .modal-title { padding-inline-end: 2.5rem; font-size: 1.2rem; font-weight: 760; letter-spacing: -0.02em; line-height: 1.25; }
+        .modal-text { margin-block-start: 0.6rem; color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
+        .modal-quote { margin-block-start: 0.85rem; }
+        .modal-quote[hidden] { display: none; }
+        .modal-hint { margin-block-start: 1rem; color: var(--muted); font-size: 0.72rem; text-align: center; opacity: 0.8; }
         body.modal-open { overflow: hidden; }
         @keyframes modal-fade { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes modal-pop { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
+        @keyframes modal-pop { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: none; } }
 
-        /* Stats Bar */
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
-            gap: 0.75rem;
-        }
-        .stat {
-            padding: 1rem 1.1rem;
-            border: 0.5px solid var(--separator);
-            border-radius: var(--radius-lg);
-            background: var(--card);
-            box-shadow: var(--shadow-card);
-        }
-        .stat strong {
-            display: block;
-            font-size: clamp(1.15rem, 1vw + 1rem, 1.35rem);
-            font-weight: 750;
-            letter-spacing: -0.02em;
-            color: var(--text-primary);
-        }
-        .stat span {
-            display: block;
-            margin-block-start: 0.15rem;
-            color: var(--text-secondary);
-            font-size: 0.78rem;
-        }
+        /* stats */
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: 0.75rem; }
+        .stat { padding: 1rem 1.1rem; border: 1px solid var(--border); border-radius: 1.1rem; background: var(--card); }
+        .stat strong { display: block; font-size: clamp(1.15rem, 1vw + 1rem, 1.35rem); font-weight: 780; letter-spacing: -0.02em; }
+        .stat span { display: block; margin-block-start: 0.15rem; color: var(--muted); font-size: 0.78rem; }
 
-        /* ====================================================================
-           6. CORE FEATURES GRID & SEMANTIC ICON CHIPS
-           ==================================================================== */
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-            gap: 0.85rem;
-        }
+        /* features & care cards */
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 0.8rem; }
         .feature {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.85rem;
-            padding: 1.15rem;
-            border: 0.5px solid var(--separator);
-            border-radius: var(--radius-lg);
-            background: var(--card);
-            box-shadow: var(--shadow-card);
+            display: flex; align-items: flex-start; gap: 0.85rem;
+            padding: 1.1rem; border: 1px solid var(--border); border-radius: 1.15rem;
+            background: var(--card); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
         }
         .feature > div { min-width: 0; }
         .feature-icon {
-            display: grid;
-            place-items: center;
-            flex: 0 0 2.5rem;
-            width: 2.5rem;
-            height: 2.5rem;
-            border-radius: var(--radius-sm);
+            display: grid; place-items: center; flex: 0 0 2.6rem;
+            width: 2.6rem; height: 2.6rem; border-radius: 0.8rem;
             color: var(--feature-color, var(--accent));
-            background: var(--feature-bg, var(--accent-soft));
+            background: var(--feature-bg, var(--accent-tint));
         }
         .feature-icon svg {
-            width: 1.3rem;
-            height: 1.3rem;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 1.8;
-            stroke-linecap: round;
-            stroke-linejoin: round;
+            width: 1.35rem; height: 1.35rem;
+            fill: none; stroke: currentColor; stroke-width: 1.7;
+            stroke-linecap: round; stroke-linejoin: round;
         }
-        .feature h3 {
-            font-size: 0.96rem;
-            font-weight: 680;
-            line-height: 1.38;
-            color: var(--text-primary);
+        .feature h3 { font-size: 0.95rem; font-weight: 700; line-height: 1.4; }
+        .feature p { margin-block-start: 0.3rem; color: var(--muted); font-size: 0.85rem; line-height: 1.65; }
+        .feature p.quote { margin-block-start: 0.75rem; color: var(--accent-strong); font-size: 0.82rem; line-height: 1.55; }
+        .feature:nth-child(3n+1) { --feature-color: var(--accent); --feature-bg: var(--accent-tint); }
+        .feature:nth-child(3n+2) { --feature-color: var(--success); --feature-bg: var(--success-tint); }
+        .feature:nth-child(3n+3) { --feature-color: var(--warning); --feature-bg: var(--warning-tint); }
+
+        /* care in the details 2-column desktop grid */
+        .honest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0.85rem; }
+        .honest-grid .feature { padding: clamp(1.1rem, 3vw, 1.5rem); border-radius: var(--radius); box-shadow: var(--shadow); }
+        .honest-grid .feature h3 { font-size: 1rem; font-weight: 750; }
+        .honest-grid .feature p:not(.quote) { margin-block-start: 0.4rem; font-size: 0.88rem; line-height: 1.75; }
+
+        /* screens */
+        .screens { display: grid; grid-template-columns: minmax(14rem, 0.72fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 3.5rem); align-items: center; }
+        .screens-visual { display: grid; justify-items: center; min-width: 0; }
+        .screens-list { display: grid; gap: 0.75rem; min-width: 0; width: 100%; }
+        .screens-list li { min-width: 0; width: 100%; }
+        .screen-card {
+            appearance: none; -webkit-appearance: none;
+            display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0.7rem;
+            align-items: start; width: 100%; margin: 0;
+            padding: 0.9rem 1rem;
+            border: 1px solid var(--border); border-radius: 1rem;
+            background: var(--card); color: inherit;
+            font: inherit; text-align: left;
+            cursor: pointer; -webkit-tap-highlight-color: transparent;
+            transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
         }
-        .feature p {
-            margin-block-start: 0.32rem;
-            color: var(--text-secondary);
-            font-size: 0.86rem;
-            line-height: 1.65;
+        .screen-card > div { min-width: 0; width: 100%; }
+        .screen-card .mark {
+            display: grid; place-items: center; width: 1.6rem; height: 1.6rem;
+            border-radius: 50%; background: var(--accent-tint); color: var(--accent-strong);
+            font-size: 0.72rem; font-weight: 750;
+            transition: background-color 0.2s, color 0.2s;
         }
-        .feature p strong {
-            color: var(--text-primary);
-            font-weight: 600;
+        .screen-card h3 { display: block; width: 100%; font-size: 0.93rem; font-weight: 700; line-height: 1.35; }
+        .screen-card p { display: block; width: 100%; margin-block-start: 0.15rem; color: var(--muted); font-size: 0.83rem; line-height: 1.6; }
+        .screen-card:hover { border-color: var(--accent); background: var(--card-solid); }
+        .screen-card[aria-pressed="true"] {
+            border-color: var(--accent);
+            background: var(--card-solid);
+            box-shadow: 0 8px 24px rgba(0, 122, 255, 0.14);
+        }
+        .screen-card[aria-pressed="true"] .mark { background: var(--accent); color: #fff; }
+        .phone-screen img { transition: opacity 0.18s ease; }
+        .phone-screen img.is-switching { opacity: 0.25; }
+
+        /* steps */
+        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr)); gap: 0.8rem; counter-reset: step; }
+        .step { position: relative; padding: 1.15rem; border: 1px solid var(--border); border-radius: 1.15rem; background: var(--card); }
+        .step::before {
+            counter-increment: step; content: counter(step);
+            display: grid; place-items: center; width: 1.9rem; height: 1.9rem;
+            margin-block-end: 0.65rem; border-radius: 0.7rem;
+            background: var(--accent); color: #fff; font-size: 0.8rem; font-weight: 750;
+        }
+        .step h3 { font-size: 0.95rem; font-weight: 700; }
+        .step p { margin-block-start: 0.25rem; color: var(--muted); font-size: 0.84rem; line-height: 1.65; }
+
+        .quote {
+            padding: 0.8rem 0.95rem;
+            border-inline-start: 3px solid var(--accent);
+            border-radius: 0.6rem; background: var(--accent-tint);
+            color: var(--accent-strong); font-size: 0.84rem; font-weight: 600;
         }
 
-        /* Semantic iOS Icon Palettes (Light & Dark) */
-        .feature-icon--lists { --feature-color: #007aff; --feature-bg: rgba(0, 122, 255, 0.12); }
-        .feature-icon--entry { --feature-color: #5856d6; --feature-bg: rgba(88, 86, 214, 0.12); }
-        .feature-icon--voice { --feature-color: #af52de; --feature-bg: rgba(175, 82, 222, 0.12); }
-        .feature-icon--review { --feature-color: #ff2d55; --feature-bg: rgba(255, 45, 85, 0.12); }
-        .feature-icon--cloud { --feature-color: #32ade6; --feature-bg: rgba(50, 173, 230, 0.14); }
-        .feature-icon--sharing { --feature-color: #00c7be; --feature-bg: rgba(0, 199, 190, 0.14); }
-        .feature-icon--progress { --feature-color: #34c759; --feature-bg: rgba(52, 199, 89, 0.14); }
-        .feature-icon--cleanup { --feature-color: #ff9500; --feature-bg: rgba(255, 149, 0, 0.14); }
-
-        @media (prefers-color-scheme: dark) {
-            :root:not([data-appearance="light"]) .feature-icon--lists { --feature-color: #0a84ff; --feature-bg: rgba(10, 132, 255, 0.16); }
-            :root:not([data-appearance="light"]) .feature-icon--entry { --feature-color: #5e5ce6; --feature-bg: rgba(94, 92, 230, 0.18); }
-            :root:not([data-appearance="light"]) .feature-icon--voice { --feature-color: #bf5af2; --feature-bg: rgba(191, 90, 242, 0.18); }
-            :root:not([data-appearance="light"]) .feature-icon--review { --feature-color: #ff375f; --feature-bg: rgba(255, 55, 95, 0.18); }
-            :root:not([data-appearance="light"]) .feature-icon--cloud { --feature-color: #64d2ff; --feature-bg: rgba(100, 210, 255, 0.16); }
-            :root:not([data-appearance="light"]) .feature-icon--sharing { --feature-color: #66d4cf; --feature-bg: rgba(102, 212, 207, 0.16); }
-            :root:not([data-appearance="light"]) .feature-icon--progress { --feature-color: #30d158; --feature-bg: rgba(48, 209, 88, 0.16); }
-            :root:not([data-appearance="light"]) .feature-icon--cleanup { --feature-color: #ff9f0a; --feature-bg: rgba(255, 159, 10, 0.16); }
-        }
-        :root[data-appearance="dark"] .feature-icon--lists { --feature-color: #0a84ff; --feature-bg: rgba(10, 132, 255, 0.16); }
-        :root[data-appearance="dark"] .feature-icon--entry { --feature-color: #5e5ce6; --feature-bg: rgba(94, 92, 230, 0.18); }
-        :root[data-appearance="dark"] .feature-icon--voice { --feature-color: #bf5af2; --feature-bg: rgba(191, 90, 242, 0.18); }
-        :root[data-appearance="dark"] .feature-icon--review { --feature-color: #ff375f; --feature-bg: rgba(255, 55, 95, 0.18); }
-        :root[data-appearance="dark"] .feature-icon--cloud { --feature-color: #64d2ff; --feature-bg: rgba(100, 210, 255, 0.16); }
-        :root[data-appearance="dark"] .feature-icon--sharing { --feature-color: #66d4cf; --feature-bg: rgba(102, 212, 207, 0.16); }
-        :root[data-appearance="dark"] .feature-icon--progress { --feature-color: #30d158; --feature-bg: rgba(48, 209, 88, 0.16); }
-        :root[data-appearance="dark"] .feature-icon--cleanup { --feature-color: #ff9f0a; --feature-bg: rgba(255, 159, 10, 0.16); }
-
-        /* ====================================================================
-           7. BUILT WITH (TECHNOLOGY TAGS & ARCHITECTURE CARDS)
-           ==================================================================== */
-        .tech-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-            margin-block-end: 1.15rem;
-        }
-        .tech-tags li {
-            padding: 0.36rem 0.78rem;
-            border-radius: var(--radius-pill);
-            background: var(--accent-soft);
-            color: var(--accent);
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
-        .tech-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-            gap: 0.8rem;
-        }
-        .tech-item {
-            padding: 1.1rem 1.15rem;
-            border: 0.5px solid var(--separator);
-            border-radius: var(--radius-lg);
-            background: var(--card);
-            box-shadow: var(--shadow-card);
-        }
-        .tech-item h3 {
-            font-size: 0.94rem;
-            font-weight: 680;
-            color: var(--text-primary);
-        }
-        .tech-item p {
-            margin-block-start: 0.25rem;
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            line-height: 1.62;
-        }
-
-        /* ====================================================================
-           8. INLINE PRIVACY POLICY (Always-visible, linear, insetGrouped card)
-           ==================================================================== */
-        .privacy {
-            padding: clamp(1.2rem, 4vw, 2rem);
-        }
-        .privacy-header-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem 1rem;
-        }
+        /* privacy - linear layout with theme formatting across all viewports */
+        .privacy { padding: clamp(1.15rem, 4vw, 2.1rem); }
         .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            padding: 0.38rem 0.78rem;
-            border-radius: var(--radius-pill);
-            background: var(--accent-soft);
-            color: var(--accent);
-            font-size: 0.76rem;
-            font-weight: 650;
-            line-height: 1.35;
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            padding: 0.38rem 0.75rem; border-radius: 999px;
+            background: var(--accent-tint); color: var(--accent-strong);
+            font-size: 0.75rem; font-weight: 650; line-height: 1.35;
         }
-        .badge::before {
-            content: "";
-            flex: 0 0 0.4rem;
-            width: 0.4rem;
-            height: 0.4rem;
-            border-radius: 50%;
-            background: var(--accent);
-        }
-        .effective-date {
-            color: var(--text-secondary);
-            font-size: 0.78rem;
-            font-weight: 550;
-        }
-        .privacy-intro {
-            margin-block-start: 1rem;
-            display: grid;
-            gap: 0.5rem;
-            max-width: 52rem;
-        }
-        .privacy-list {
-            display: grid;
-            gap: 1.15rem;
-            margin-block-start: 1.25rem;
-        }
-        .p-item {
-            padding-block-start: 1.1rem;
-            border-block-start: 0.5px solid var(--separator);
-        }
-        .p-item h3 {
-            display: flex;
-            align-items: center;
-            gap: 0.55rem;
-            font-size: 0.98rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            line-height: 1.35;
-        }
-        .p-item h3::before {
-            content: "";
-            flex: 0 0 0.45rem;
-            width: 0.45rem;
-            height: 0.45rem;
-            border-radius: 50%;
-            background: var(--accent);
-        }
-        .privacy p, .privacy li {
-            color: var(--text-secondary);
-            font-size: 0.89rem;
-            line-height: 1.75;
-        }
-        .privacy p {
-            margin-block-start: 0.4rem;
-            max-width: 52rem;
-        }
-        .privacy ol {
-            margin-block-start: 0.5rem;
-            max-width: 52rem;
-            counter-reset: p-count;
-        }
-        .privacy li {
-            position: relative;
-            padding-inline-start: 1.45rem;
-        }
+        .badge::before { content: ""; flex: 0 0 0.4rem; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--accent); }
+        .privacy-list { display: grid; gap: 1.15rem; margin-block-start: 1.15rem; }
+        .p-item { padding-block-start: 1.1rem; border-block-start: 1px solid var(--border); }
+        .p-item:first-child { padding-block-start: 0; border-block-start: 0; }
+        .p-item h3 { display: flex; align-items: center; gap: 0.55rem; font-size: 1rem; font-weight: 730; color: var(--text); line-height: 1.35; }
+        .p-item h3::before { content: ""; flex: 0 0 0.45rem; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--accent); }
+        .privacy p, .privacy li { color: var(--muted); font-size: 0.88rem; line-height: 1.75; }
+        .privacy p { margin-block-start: 0.45rem; max-width: 52rem; }
+        .privacy strong { color: var(--accent-strong); font-weight: 650; }
+        .privacy ul { margin-block-start: 0.5rem; max-width: 52rem; }
+        .privacy li { position: relative; padding-inline-start: 1.05rem; }
         .privacy li + li { margin-block-start: 0.35rem; }
         .privacy li::before {
-            counter-increment: p-count;
-            content: counter(p-count) ".";
-            position: absolute;
-            inset-inline-start: 0;
-            color: var(--accent);
-            font-weight: 650;
-            font-size: 0.84rem;
+            content: ""; position: absolute; inset-block-start: 0.7rem; inset-inline-start: 0;
+            width: 0.28rem; height: 0.28rem; border-radius: 50%; background: var(--accent);
         }
-        .privacy a {
-            color: var(--accent);
-            font-weight: 600;
-            text-decoration: underline;
-            text-underline-offset: 0.18em;
-        }
-        .policy-note {
-            margin-block-start: 1.35rem;
-            padding-block-start: 0.95rem;
-            border-block-start: 0.5px solid var(--separator);
-            color: var(--text-secondary);
-            font-size: 0.8rem;
-        }
+        .privacy a, .faq a { color: var(--accent-strong); font-weight: 600; text-decoration: underline; text-underline-offset: 0.18em; }
 
-        /* ====================================================================
-           9. CLOSING CTA, BACK TO TOP & FOOTER
-           ==================================================================== */
-        .closing {
-            padding-block: clamp(2.25rem, 5.5vw, 4rem);
+        /* faq */
+        .faq { display: grid; gap: 0.6rem; max-width: 52rem; }
+        .faq details { border: 1px solid var(--border); border-radius: 1rem; background: var(--card); overflow: hidden; }
+        .faq summary {
+            display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+            min-height: 3.2rem; padding: 0.85rem 1.05rem; cursor: pointer;
+            font-size: 0.93rem; font-weight: 680; list-style: none; line-height: 1.4;
         }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq summary::after { content: "+"; flex: 0 0 auto; color: var(--accent); font-size: 1.25rem; font-weight: 700; }
+        .faq details[open] summary::after { content: "\2212"; }
+        .faq details p { padding: 0 1.05rem 1rem; color: var(--muted); font-size: 0.88rem; line-height: 1.75; }
+
+        /* closing */
+        .closing { padding-block: clamp(2.25rem, 6vw, 4.2rem); }
         .closing-card {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1.25rem;
-            padding: clamp(1.35rem, 4vw, 2rem);
-            border: 0.5px solid var(--separator);
-            border-radius: var(--radius-xl);
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 1.2rem; padding: clamp(1.3rem, 4vw, 2rem);
+            border: 1px solid var(--border); border-radius: var(--radius);
             background:
-                radial-gradient(ellipse 70% 100% at 10% 0%, var(--glow-accent), transparent 70%),
-                radial-gradient(ellipse 60% 100% at 95% 100%, var(--glow-success), transparent 70%),
+                radial-gradient(ellipse 65% 95% at 8% 0%, var(--glow-accent), transparent 72%),
+                radial-gradient(ellipse 55% 90% at 95% 100%, var(--glow-success), transparent 72%),
                 var(--card);
-            box-shadow: var(--shadow-card);
+            box-shadow: var(--shadow);
         }
-        .closing-card h2 {
-            margin-block-start: 0.25rem;
-            font-size: clamp(1.35rem, 2.2vw + 0.6rem, 1.9rem);
-        }
-        .closing-card p {
-            margin-block-start: 0.3rem;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
+        .closing-card h2 { margin-block-start: 0.2rem; font-size: clamp(1.3rem, 2.2vw + 0.6rem, 1.9rem); }
+        .closing-card p { margin-block-start: 0.3rem; color: var(--muted); font-size: 0.88rem; }
 
+        /* back to top */
         .to-top {
-            position: fixed;
-            z-index: 25;
+            position: fixed; z-index: 25;
             inset-block-end: max(1rem, env(safe-area-inset-bottom));
             inset-inline-end: max(1rem, env(safe-area-inset-right));
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.4rem;
-            min-height: var(--tap-target);
-            min-width: var(--tap-target);
-            padding: 0.5rem 0.95rem;
-            border: 0.5px solid var(--separator);
-            border-radius: var(--radius-pill);
-            background: var(--card-translucent);
-            -webkit-backdrop-filter: saturate(180%) blur(16px);
-            backdrop-filter: saturate(180%) blur(16px);
-            box-shadow: var(--shadow-capsule);
-            color: var(--accent);
-            font-size: 0.8rem;
-            font-weight: 650;
-            transition: background-color 0.15s ease-out, transform 0.15s ease-out;
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+            min-height: 2.75rem; min-width: 2.75rem; padding: 0.5rem 0.95rem;
+            border: 1px solid var(--border); border-radius: 999px;
+            background: color-mix(in srgb, var(--card-solid) 88%, transparent);
+            -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+            color: var(--accent-strong); font-size: 0.78rem; font-weight: 650;
+            transition: background-color 0.2s, transform 0.15s;
         }
-        .to-top:hover { background: var(--accent-soft); }
+        .to-top:hover { background: var(--accent-tint); }
         .to-top:active { transform: scale(0.96); }
         .to-top svg { width: 1rem; height: 1rem; }
 
-        .site-footer {
-            padding-block: 1.5rem calc(1.5rem + env(safe-area-inset-bottom));
-            border-block-start: 0.5px solid var(--separator);
-        }
-        .footer-in {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem 1.25rem;
-            color: var(--text-secondary);
-            font-size: 0.8rem;
-        }
-        .footer-in a {
-            color: var(--accent);
-            font-weight: 600;
-        }
-        .footer-in a:hover {
-            text-decoration: underline;
-            text-underline-offset: 0.18em;
-        }
+        /* footer */
+        .site-footer { padding-block: 1.5rem calc(1.5rem + env(safe-area-inset-bottom)); border-block-start: 1px solid var(--border); }
+        .footer-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.2rem; color: var(--muted); font-size: 0.8rem; }
+        .footer-in a { color: var(--accent-strong); font-weight: 600; }
+        .footer-in a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
 
-        /* ====================================================================
-           10. RESPONSIVE BREAKPOINTS
-           ==================================================================== */
+        /* 6. RESPONSIVE */
         @media (min-width: 90rem) {
             html { font-size: 106.25%; }
         }
 
+        /* tablet and below: stack hero and keep screens side-by-side */
         @media (max-width: 55rem) {
             .hero { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
             h1 { max-width: 16ch; }
-            .phone { width: min(15.5rem, 60vw); }
-            .screens-layout { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
-            .screens-phone .phone { width: min(17rem, 66vw); }
+            .phone { width: min(15rem, 58vw); }
+            .screens { grid-template-columns: minmax(11rem, 0.72fr) minmax(0, 1fr); gap: 1.5rem; }
         }
 
+        /* phones: nav becomes a swipeable pill row under the brand */
         @media (max-width: 48rem) {
-            .header-in { min-height: 0; padding-block-start: 0.25rem; }
+            .header-in { min-height: 0; padding-block-start: 0.2rem; }
             .brand-role { display: none; }
-            .header-controls {
-                flex: 1 0 100%;
-                order: 3;
+            .header-actions {
+                flex: 1 0 100%; order: 3;
                 justify-content: space-between;
                 margin-inline: calc(var(--gutter) * -1);
-                padding: 0.15rem var(--gutter) 0.55rem;
-                overflow-x: auto;
-                scrollbar-width: none;
+                padding: 0.1rem var(--gutter) 0.55rem;
+                overflow-x: auto; overscroll-behavior-x: contain;
+                scroll-snap-type: x proximity; scrollbar-width: none;
                 -webkit-overflow-scrolling: touch;
+                mask-image: linear-gradient(90deg, transparent 0, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent 100%);
+                -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent 100%);
             }
-            .header-controls::-webkit-scrollbar { display: none; }
-            .site-nav { gap: 0.35rem; }
+            .header-actions::-webkit-scrollbar { display: none; }
+            .site-nav { gap: 0.25rem; }
             .site-nav a {
-                flex: 0 0 auto;
-                min-height: 2.35rem;
-                padding: 0.4rem 0.85rem;
-                border: 0.5px solid var(--separator);
-                background: var(--card);
+                flex: 0 0 auto; scroll-snap-align: start;
+                padding: 0.5rem 0.95rem; border: 1px solid var(--border); background: var(--card);
             }
-            .site-nav a.nav-home {
-                background: var(--accent);
-                border-color: transparent;
-            }
-            html { scroll-padding-top: 8.25rem; }
-            .section { scroll-margin-top: 7.75rem; }
+            html { scroll-padding-top: 8rem; }
+            .section { scroll-margin-top: 7.5rem; }
+            .hero-actions { flex-direction: column; }
+            .hero-actions .btn { width: 100%; }
+            .feature-grid, .steps, .honest-grid { gap: 0.65rem; }
 
-            /* Core Features: 2x2 compact tiles on phones; tap to open iOS modal */
-            .feature-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 0.5rem;
+            /* phones: hide Home pill in the nav */
+            .site-nav a[href="/"] { display: none; }
+
+            /* What it does & Care in the details: compact 2-column tiles; tap a tile for modal details */
+            .feature-grid, .honest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
+            .feature, .honest-grid .feature {
+                align-items: center; gap: 0.55rem; padding: 0.55rem 0.6rem;
+                border-radius: 0.9rem; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+                cursor: pointer; -webkit-tap-highlight-color: transparent;
             }
-            .feature {
-                align-items: center;
-                gap: 0.55rem;
-                padding: 0.6rem 0.65rem;
-                border-radius: var(--radius-md);
-                cursor: pointer;
-                -webkit-tap-highlight-color: transparent;
+            .feature-icon { flex-basis: 2rem; width: 2rem; height: 2rem; border-radius: 0.6rem; }
+            .feature-icon svg { width: 1.05rem; height: 1.05rem; }
+            .feature h3, .honest-grid .feature h3 {
+                display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;
+                font-size: 0.76rem; font-weight: 700; line-height: 1.3;
             }
-            .feature-icon {
-                flex-basis: 2.05rem;
-                width: 2.05rem;
-                height: 2.05rem;
-                border-radius: var(--radius-sm);
-            }
-            .feature-icon svg { width: 1.08rem; height: 1.08rem; }
-            .feature h3 {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 0.35rem;
-                font-size: 0.77rem;
-                line-height: 1.28;
-            }
-            .feature h3::after {
-                content: "\203A";
-                flex: 0 0 auto;
-                color: var(--accent);
-                font-size: 1.15rem;
-                font-weight: 700;
-                line-height: 1;
-            }
-            .feature p { display: none; }
+            .feature h3::after { content: "\203A"; flex: 0 0 auto; color: var(--accent); font-size: 1.15rem; font-weight: 700; line-height: 1; }
+            .feature p, .honest-grid .feature p:not(.quote), .feature p.quote { display: none; }
             .tap-hint { display: flex; }
 
-            /* Built With: 2x3 compact grid on phones */
-            .tech-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 0.5rem;
+            /* The screens: whole phone image + all cards fit in one mobile viewport */
+            .screens { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr); gap: 0.55rem; align-items: center; }
+            .screens-visual { order: 0; margin: 0; display: block; min-width: 0; }
+            .screens-visual figure { margin: 0; display: flex; flex-direction: column; align-items: center; width: 100%; }
+            .screens-visual .phone {
+                width: min(100%, 10.5rem, calc((100dvh - 14rem) * 0.46 + 0.6rem)) !important;
+                max-width: 100%; margin: 0 auto; flex: 0 0 auto; display: block;
+                padding: 0.28rem; border-radius: 1.5rem;
             }
-            .tech-item { padding: 0.75rem 0.8rem; }
-            .tech-item h3 { font-size: 0.82rem; }
-            .tech-item p { font-size: 0.75rem; line-height: 1.48; }
+            .screens-visual .phone-screen { width: 100%; min-height: 0; height: auto; aspect-ratio: 1206 / 2622; border-radius: 1.25rem; background: var(--card-solid); }
+            .screens-visual .phone-screen img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+            .screens-visual .art-caption { margin-block-start: 0.4rem; font-size: 0.62rem; line-height: 1.3; text-align: center; }
+            .screens-list { display: grid; grid-template-rows: none; gap: 0.35rem; height: auto; align-self: center; }
+            .screens-list li { display: flex; }
+            .screen-card { grid-template-columns: 1.1rem minmax(0, 1fr); gap: 0.4rem; align-items: center; padding: 0.45rem 0.5rem; border-radius: 0.8rem; height: auto; }
+            .screen-card .mark { width: 1.1rem; height: 1.1rem; font-size: 0.58rem; }
+            .screen-card h3 { font-size: 0.7rem; line-height: 1.22; }
+            .screen-card p {
+                margin-block-start: 0.1rem; font-size: 0.6rem; line-height: 1.3;
+                display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+            }
 
-            /* Privacy: linear on mobile as well */
-            .privacy { padding: 1.1rem; }
-            .privacy-list { gap: 0.95rem; margin-block-start: 1rem; }
+            /* How it works: 2 x 2 */
+            .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
+            .step { padding: 0.65rem 0.7rem; border-radius: 0.9rem; }
+            .step::before { width: 1.5rem; height: 1.5rem; margin-block-end: 0.4rem; border-radius: 0.5rem; font-size: 0.72rem; }
+            .step h3 { font-size: 0.8rem; }
+            .step p { margin-block-start: 0.15rem; font-size: 0.7rem; line-height: 1.45; }
+
+            /* Privacy and data: linear on mobile as well */
+            .privacy { padding: 1.05rem; }
+            .privacy-list { gap: 0.95rem; margin-block-start: 0.95rem; }
             .p-item { padding-block-start: 0.9rem; }
             .p-item h3 { font-size: 0.92rem; }
             .privacy p, .privacy li { font-size: 0.84rem; line-height: 1.68; }
@@ -1149,37 +630,29 @@ ASSETS (same directory)
             .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
             .stat { padding: 0.85rem 0.9rem; }
             .chips li { font-size: 0.74rem; }
-            .eyebrow { letter-spacing: 0.11em; }
+            .eyebrow { letter-spacing: 0.12em; }
         }
 
+        /* short landscape phones: do not let the sticky header eat the screen */
         @media (max-height: 30rem) and (orientation: landscape) {
             .site-header { position: static; }
         }
 
-        /* ====================================================================
-           11. ACCESSIBILITY & PRINT (AppTheme.Motion & Forced Colors)
-           ==================================================================== */
-        :focus-visible {
-            outline: 2px solid var(--accent);
-            outline-offset: 3px;
-        }
+        /* 7. ACCESSIBILITY AND PRINT */
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             *, *::before, *::after { animation: none !important; transition: none !important; }
         }
         @media (forced-colors: active) {
-            .feature-icon, .badge, .chips li, .tech-tags li {
-                border: 1px solid CanvasText;
-                background: Canvas;
-                color: CanvasText;
-            }
-            .nav-home { border: 1px solid ButtonText; }
+            .feature-icon, .badge, .chips li, .screens-list .mark { border: 1px solid CanvasText; background: Canvas; color: CanvasText; }
+            .btn { border: 1px solid ButtonText; }
         }
         @media print {
             body { background: #fff; color: #000; }
             .site-header, .skip-link, .hero-visual, .hero-actions, .chips, .closing, .to-top { display: none; }
             .section { padding-block: 1.2rem; }
-            .card, .feature, .tech-item { box-shadow: none; break-inside: avoid; }
+            .card, .feature { box-shadow: none; break-inside: avoid; }
         }
     </style>
 </head>
@@ -1189,33 +662,29 @@ ASSETS (same directory)
 
     <header class="site-header">
         <div class="wrap header-in">
-            <a class="brand" href="#top" aria-label="1VocaList top">
-                <span class="brand-icon">
-                    <picture id="brandIconPicture">
-                        <img id="brandIconImg" src="./18.png" alt="" width="44" height="44" decoding="async">
-                    </picture>
+            <a class="brand" href="./index.html" aria-label="1VocaList home">
+                <span class="brand-mark" id="brandMark">
+                    <img src="./18.png" alt="" width="44" height="44">
+                    <svg class="brand-fallback-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="6" y="4" width="12" height="16" rx="2"/>
+                        <path d="M9 4V2.5h6V4M9.5 9.5h5M9.5 13h5M9.5 16.5h3"/>
+                    </svg>
                 </span>
                 <span>
                     <span class="brand-name">1VocaList</span>
-                    <span class="brand-role">iOS App Showcase</span>
+                    <span class="brand-role">Focused checklist for iPhone</span>
                 </span>
             </a>
 
-            <div class="header-controls">
+            <div class="header-actions">
                 <nav class="site-nav" aria-label="Sections">
-                    <a class="nav-home" href="./index.html#vocaListProject">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="m3 12 9-9 9 9M5 10v10h5v-6h4v6h5V10"/>
-                        </svg>
-                        <span>Home</span>
-                    </a>
+                    <a href="/">Home</a>
                     <a href="#features">Features</a>
                     <a href="#screens">Screens</a>
-                    <a href="#built-with">Built With</a>
-                    <a href="#privacy-policy">Privacy</a>
+                    <a href="#privacy">Privacy</a>
+                    <a href="#faq">Questions</a>
                 </nav>
 
-                <!-- AppAppearance Switcher (Auto / Light / Dark from AppThemeSupport.swift) -->
                 <div class="appearance-switch" role="group" aria-label="Appearance">
                     <button type="button" data-theme-choice="auto" aria-pressed="true" title="Follow system appearance">Auto</button>
                     <button type="button" data-theme-choice="light" aria-pressed="false" title="Light appearance">Light</button>
@@ -1225,419 +694,351 @@ ASSETS (same directory)
         </div>
     </header>
 
-    <main id="main" tabindex="-1">
+    <main id="main">
         <div class="wrap">
-            <!-- HERO SECTION -->
             <section class="hero" aria-labelledby="heroTitle">
                 <div class="hero-copy">
-                    <p class="eyebrow">1VocaList &middot; Version 1.0 (Build 1.0)</p>
-                    <h1 id="heroTitle">Create Lists <span>with Voice.</span></h1>
-                    <p class="lead">A fast, private list manager for iPhone and iPad with continuous voice entry, smart duplicate protection, and iCloud sharing.</p>
-                    <p class="tagline">One focused checklist. Zero clutter.</p>
+                    <p class="eyebrow">1VocaList &middot; Version 1.0</p>
+                    <h1 id="heroTitle">One focused checklist.<br><span>Zero clutter.</span></h1>
+                    <p class="lead">A native SwiftUI checklist app for iPhone with typed entry, hands-free voice dictation, priority reminders, duplicate protection, and Undo.</p>
+                    <p class="tagline">Single-list mode, local JSON persistence, and no account required.</p>
 
                     <ul class="chips" aria-label="Highlights">
-                        <li><span class="dot" aria-hidden="true"></span>Private iCloud Sync</li>
-                        <li><span class="dot dot-green" aria-hidden="true"></span>iPhone &amp; iPad</li>
-                        <li><span class="dot dot-orange" aria-hidden="true"></span>No Ads, Analytics or Tracking</li>
+                        <li>No account</li>
+                        <li>Stays on your iPhone</li>
+                        <li>Lock screen reminders</li>
                     </ul>
-
                     <div class="hero-actions">
-                        <a href="https://apple.co/4sMzuw9" class="store-link">
-                            <picture id="storeBadgePicture">
-                                <source id="storeBadgeDark" srcset="./black.svg" media="(prefers-color-scheme: dark)">
-                                <img id="storeBadgeImg" src="./white.svg" alt="Download 1VocaList on the App Store" decoding="async">
-                            </picture>
-                        </a>
+                        <a class="btn" href="#features">Explore features</a>
+                        <a class="btn btn-ghost" href="#privacy">Privacy &amp; storage</a>
                     </div>
-                    <p class="release-note">App is live and available on the App Store &middot; iOS / iPadOS 16.0 or later &middot; Version 1.0 (Build 1.0)</p>
+                    <p class="release-note">iPhone only &middot; iOS 26.0 or later &middot; 1.0 (build 1.0) &middot; Bundle ID VP.VocaList</p>
                 </div>
 
                 <div class="hero-visual">
-                    <div class="phone">
-                        <div class="phone-screen">
-                            <img src="./vocalistimage.png" alt="Screenshot of the 1VocaList app" fetchpriority="high" decoding="async">
+                    <div class="phone" aria-hidden="true">
+                        <div class="phone-screen" data-mock-variant="list">
+                            <img src="./vocalistimage.png" alt="1VocaList main checklist screen on iPhone" width="1206" height="2622">
+                            <div class="phone-mock">
+                                <div class="mock-top"><span class="mock-title">1VocaList</span><span class="mock-pill">7 / 11</span></div>
+                                <div class="mock-bar"><span></span></div>
+                                <span class="mock-section">Priority Items</span>
+                                <div class="mock-row"><span class="mock-chip">D</span><span class="mock-lines"><span class="mock-name">Dentist</span><span class="mock-meta">Due tomorrow · 9:00 AM</span></span></div>
+                                <div class="mock-row"><span class="mock-chip">P</span><span class="mock-lines"><span class="mock-name">Pick Up Kids</span><span class="mock-meta">Due in 25 min · Mic</span></span></div>
+                                <span class="mock-section">Other Items</span>
+                                <div class="mock-row is-done"><span class="mock-chip">&#10003;</span><span class="mock-lines"><span class="mock-name">Olive Oil</span><span class="mock-meta">Completed today</span></span></div>
+                                <div class="mock-row"><span class="mock-chip">P</span><span class="mock-lines"><span class="mock-name">Potatoes</span><span class="mock-meta">Added · Local JSON</span></span></div>
+                                <div class="mock-voice">Listening · Say "done" to stop</div>
+                            </div>
                         </div>
                     </div>
-                    <p class="art-caption">1VocaList combines continuous hands-free voice entry with live progress tracking and private iCloud sync.</p>
+                    <p class="art-caption">Grouped cards, live completion progress, priority items at the top, and hands-free voice entry.</p>
                 </div>
             </section>
 
-            <!-- RELEASE & ARCHITECTURE FACTS -->
             <section class="section" aria-label="Release facts">
                 <ul class="stats">
-                    <li class="stat"><strong>1.0</strong><span>Version (Build 1.0)</span></li>
-                    <li class="stat"><strong>iOS 16+</strong><span>iPhone and iPad</span></li>
-                    <li class="stat"><strong>0</strong><span>Accounts or Trackers</span></li>
-                    <li class="stat"><strong>iCloud</strong><span>Private CloudKit Sync</span></li>
+                    <li class="stat"><strong>1.0</strong><span>Version and build</span></li>
+                    <li class="stat"><strong>iOS 26+</strong><span>iPhone only</span></li>
+                    <li class="stat"><strong>60</strong><span>Max scheduled reminders</span></li>
+                    <li class="stat"><strong>1</strong><span>Local JSON file</span></li>
                 </ul>
             </section>
 
-            <!-- CORE FEATURES -->
             <section class="section" id="features" aria-labelledby="featuresTitle">
                 <div class="section-head">
-                    <p class="eyebrow">Core Features</p>
-                    <h2 id="featuresTitle">Speak your list. <span>Check it off together.</span></h2>
-                    <p>Every feature is built around native iOS speed, hands-free voice capture, and automatic duplicate protection.</p>
+                    <p class="eyebrow">What it does</p>
+                    <h2 id="featuresTitle">Fast entry, voice, and <span>calm control.</span></h2>
+                    <p>1VocaList manages one list (`1VocaList`) with native iOS 26+ grouped surfaces, automatic duplicate checks, and local-only storage.</p>
                     <p class="tap-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 014 0v6M13 11V9a2 2 0 014 0v2M17 11v-1a2 2 0 014 0v5a7 7 0 01-7 7h-1.5a7 7 0 01-5.6-2.8L4 15a2 2 0 013-2.5l2 2"/></svg><span>Tap any card below to find out more about it.</span></p>
                 </div>
 
                 <div class="feature-grid">
-                    <!-- Unlimited Lists -->
                     <article class="feature">
-                        <span class="feature-icon feature-icon--lists" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" focusable="false">
-                                <path d="m3 5 1 1 2-2"/>
-                                <path d="M9 5h11"/>
-                                <path d="m3 11 1 1 2-2"/>
-                                <path d="M9 11h7"/>
-                                <path d="m3 17 1 1 2-2"/>
-                                <path d="M9 17h3"/>
-                                <path d="M18 15v6"/>
-                                <path d="M15 18h6"/>
-                            </svg>
-                        </span>
-                        <div>
-                            <h3>Unlimited Lists</h3>
-                            <p>Create as many lists as you like: groceries, errands, tasks, travel, books to read. The home screen shows every list, newest first, with a status chip (<strong>Empty</strong>, <strong>Active</strong>, or <strong>Completed</strong>) and a <strong>completed/total</strong> count. Quick-start names make new lists effortless, and a swipe deletes one with confirmation.</p>
-                        </div>
+                        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5h10M9 12h10M9 19h10M4 5h.01M4 12h.01M4 19h.01"/></svg></span>
+                        <div><h3>Single focused list</h3><p>First launch opens the welcome screen; Get Started creates 1VocaList and every later launch reopens your saved list.</p></div>
                     </article>
-
-                    <!-- Smart Item Entry -->
                     <article class="feature">
-                        <span class="feature-icon feature-icon--entry" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" focusable="false">
-                                <path d="m15.5 4.5 4 4M4 20l5-1L20 8a2.83 2.83 0 0 0-4-4L5 15l-1 5Z"/>
-                                <path d="m5 15 4 4"/>
-                            </svg>
-                        </span>
-                        <div>
-                            <h3>Smart Item Entry</h3>
-                            <p>Type and press Done to add items. Text is title-cased as you type (<strong>olive oil</strong> becomes <strong>Olive Oil</strong>), items are listed alphabetically and numbered, and duplicate protection with simple plural handling keeps your list clean.</p>
-                        </div>
+                        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+                        <div><h3>Smart item entry</h3><p>Capitalizes words (including after hyphens), caps names at 80 characters, keeps focus on return, and includes an inline Helpful Tips link.</p></div>
                     </article>
-
-                    <!-- Continuous Voice Input -->
                     <article class="feature">
-                        <span class="feature-icon feature-icon--voice" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" focusable="false">
-                                <rect x="9" y="2" width="6" height="12" rx="3"/>
-                                <path d="M5 10v2a7 7 0 0 0 14 0v-2"/>
-                                <path d="M12 19v3"/>
-                                <path d="M8 22h8"/>
-                            </svg>
-                        </span>
-                        <div>
-                            <h3>Continuous Voice Input [Hands-Free]</h3>
-                            <p>Tap the mic and speak items back to back, with no commas or pauses (“bread butter apples chips”). A floating Listening… pill with a Done button stays on screen while the mic is live, powered by integrated Apple speech recognition.</p>
-                        </div>
+                        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0014 0v-2M12 19v3M8 22h8"/></svg></span>
+                        <div><h3>Hands-free voice input</h3><p>Uses Speech and AVFoundation with a live status pill, mic badges on voice-added items, and nine whole-utterance stop phrases.</p></div>
                     </article>
-
-                    <!-- Review Before You Add -->
                     <article class="feature">
-                        <span class="feature-icon feature-icon--review" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" focusable="false">
-                                <circle cx="12" cy="12" r="9"/>
-                                <path d="m8 12 3 3 5-6"/>
-                            </svg>
-                        </span>
-                        <div>
-                            <h3>Review Before You Add</h3>
-                            <p>A review sheet lets you edit names, uncheck or delete items, or Toggle All before adding. Duplicates are crossed out, labelled, and never added, even as you edit. Voice-added items get a small blue microphone badge.</p>
-                        </div>
+                        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+                        <div><h3>Plural-aware duplicates</h3><p>Compares names through plausible singular forms (-oes and simple plurals) without folding words that only look plural like news or gas.</p></div>
                     </article>
-
-                    <!-- Private iCloud Sync -->
                     <article class="feature">
-                        <span class="feature-icon feature-icon--cloud" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" focusable="false">
-                                <path d="M6 19h12a4 4 0 0 0 1-7.87A7 7 0 0 0 5.2 9.2 5 5 0 0 0 6 19Z"/>
-                            </svg>
-                        </span>
-                        <div>
-                            <h3>Private iCloud Sync</h3>
-                            <p>Lists sync across your own devices automatically through your private iCloud account (CloudKit). The developer cannot read them, and the app works fully offline when iCloud is unavailable.</p>
-                        </div>
+                        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+                        <div><h3>Priority sorting &amp; badges</h3><p>Long-press any item to set a date and optional time. Priority items sort at the top with per-minute badges (Due today, Due in N min, Overdue).</p></div>
                     </article>
-
-                    <!-- Collaborate & Share -->
                     <article class="feature">
-                        <span class="feature-icon feature-icon--sharing" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" focusable="false">
-                                <circle cx="9" cy="7" r="3"/>
-                                <path d="M3 21v-2a6 6 0 0 1 12 0v2"/>
-                                <path d="M16 4a3 3 0 0 1 0 6"/>
-                                <path d="M18 14a5 5 0 0 1 3 5v2"/>
-                            </svg>
-                        </span>
-                        <div>
-                            <h3>Collaborate &amp; Share</h3>
-                            <p>Share a list with family or housemates through an invite-only iCloud link sent via Messages, WhatsApp, Mail, or AirDrop. Collaborators can read and edit, and every completed item shows “Done by” with the name of who finished it. You can also send a plain-text copy through the iOS share sheet.</p>
-                        </div>
+                        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span>
+                        <div><h3>Lock screen reminders</h3><p>Local notifications fire at the chosen time or 9:00 AM for date-only priorities, with a one-time close nudge after 9:00 AM when eligible.</p></div>
                     </article>
-
-                    <!-- Live Progress Tracking -->
                     <article class="feature">
-                        <span class="feature-icon feature-icon--progress" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" focusable="false">
-                                <rect x="3" y="13" width="4" height="8" rx="1"/>
-                                <rect x="10" y="8" width="4" height="13" rx="1"/>
-                                <rect x="17" y="3" width="4" height="18" rx="1"/>
-                            </svg>
-                        </span>
-                        <div>
-                            <h3>Live Progress Tracking</h3>
-                            <p>Tap a row to mark it complete: it turns green, is struck through, and shows a timestamp. Each list has its own progress bar that updates in real time, and toasts confirm every action.</p>
-                        </div>
+                        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
+                        <div><h3>Circle-only completion</h3><p>Tapping the row body never toggles state. Completed items show a green chip, strike-through text, a soft green wash, and Added/Completed stamps.</p></div>
                     </article>
-
-                    <!-- Easy Clean Up -->
                     <article class="feature">
-                        <span class="feature-icon feature-icon--cleanup" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" focusable="false">
-                                <path d="m20 3-8 8"/>
-                                <path d="m10 9 5 5"/>
-                                <path d="m10 9-5 3-3 8h10l3-6"/>
-                                <path d="m7 15-2 5"/>
-                                <path d="m10 16-1 4"/>
-                                <path d="M16 20h5"/>
-                            </svg>
-                        </span>
-                        <div>
-                            <h3>Easy Clean Up</h3>
-                            <p>Use the list menu to Clear All Completed or Clear Everything, or delete any single item with the &times; icon. Onboarding, a Helpful Tips guide, and Settings keep everything easy to learn and manage.</p>
-                        </div>
+                        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+                        <div><h3>Delete with 4s Undo</h3><p>Single-item deletes show a toast with Undo to restore the row at its original position, mic badge, and pending priority reminder.</p></div>
+                    </article>
+                    <article class="feature">
+                        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg></span>
+                        <div><h3>Confirmed clean up</h3><p>Clear All Completed (disabled when none are finished) and Clear Everything confirm counts first and cancel affected reminders.</p></div>
+                    </article>
+                    <article class="feature">
+                        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></span>
+                        <div><h3>Appearance &amp; permissions</h3><p>Switch between Auto, Light, and Dark, inspect live Microphone, Speech, and Notification statuses, and manage local data.</p></div>
+                    </article>
+                    <article class="feature">
+                        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg></span>
+                        <div><h3>In-app feedback</h3><p>Validate, confirm, and compose feedback to varun1329@icloud.com inside the app, with a copy-to-clipboard fallback if Mail is unset.</p></div>
+                    </article>
+                    <article class="feature">
+                        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+                        <div><h3>Local JSON &amp; rollback</h3><p>Atomic saves to VocaListData.json, corrupt-file quarantine, rollback on failed add/toggle, and a standing save-error banner.</p></div>
                     </article>
                 </div>
             </section>
 
-            <!-- APP SCREENS -->
             <section class="section" id="screens" aria-labelledby="screensTitle">
                 <div class="section-head">
-                    <p class="eyebrow">The Screens</p>
-                    <h2 id="screensTitle">A closer look at <span>1VocaList.</span></h2>
-                    <p>Explore the welcoming setup, thoughtful empty state, focused list view, and helpful guidance. Choose a card to preview it on the phone.</p>
+                    <p class="eyebrow">The screens</p>
+                    <h2 id="screensTitle">One checklist. <span>Every state clear.</span></h2>
+                    <p>No search bar, no multi-list clutter, and no launch overview. Select a card to preview how each view is structured.</p>
                 </div>
 
-                <div class="screens-layout">
-                    <figure class="hero-visual screens-phone">
-                        <div class="phone">
-                            <div class="phone-screen">
-                                <img id="screenPreview" src="./Welcome.png" alt="Welcome screen of the 1VocaList app" loading="lazy" decoding="async">
+                <div class="screens">
+                    <div class="screens-visual">
+                        <figure>
+                            <div class="phone" style="width:min(17rem,68vw);margin:0;">
+                                <div class="phone-screen" id="screenPreviewBox" data-mock-variant="welcome">
+                                    <img id="screenPreviewImg" src="./Welcome.png" alt="1VocaList welcome screen showing the app symbol, tagline, six feature rows, and Get Started button." width="1206" height="2622" loading="lazy">
+                                    <div class="phone-mock">
+                                        <div class="mock-top"><span class="mock-title">Welcome</span><span class="mock-pill">v1.0</span></div>
+                                        <div class="mock-row"><span class="mock-chip">S</span><span class="mock-lines"><span class="mock-name">Smart item entry</span><span class="mock-meta">Auto-caps &amp; 80-char limit</span></span></div>
+                                        <div class="mock-row"><span class="mock-chip">V</span><span class="mock-lines"><span class="mock-name">Hands-free voice</span><span class="mock-meta">9 spoken stop phrases</span></span></div>
+                                        <div class="mock-row"><span class="mock-chip">R</span><span class="mock-lines"><span class="mock-name">Lock screen reminders</span><span class="mock-meta">Up to 60 soonest items</span></span></div>
+                                        <div class="mock-voice">Get Started · 1VocaList</div>
+                                    </div>
+                                </div>
                             </div>
+                            <p id="screenPreviewCaption" class="art-caption">Welcome screen on a fresh install with the drifting blue/green wash.</p>
+                        </figure>
+                    </div>
+
+                    <ul class="screens-list" role="group" aria-label="App screens">
+                        <li>
+                            <button type="button" class="screen-card" aria-pressed="true" data-img="./Welcome.png" data-variant="welcome" data-caption="Welcome screen on a fresh install with the drifting blue/green wash." data-alt="1VocaList welcome screen showing the app symbol, tagline, six feature rows, and Get Started button.">
+                                <span class="mark" aria-hidden="true">1</span>
+                                <div><h3>Welcome screen</h3><p>Native grouped layout introducing Smart item entry, Hands-free voice, Live progress, Priority items, Lock screen reminders, and Easy clean up.</p></div>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="screen-card" aria-pressed="false" data-img="./EmptyView.png" data-variant="empty" data-caption="Empty list state with the smart item field and Helpful Tips link." data-alt="1VocaList empty state showing No Items Yet and the entry field above.">
+                                <span class="mark" aria-hidden="true">2</span>
+                                <div><h3>Clean empty state</h3><p>Shows No Items Yet while keeping the entry field, clear-X, microphone control, and Helpful Tips link ready.</p></div>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="screen-card" aria-pressed="false" data-img="./OneScreen.png" data-variant="list" data-caption="Main checklist with progress bar, priority rows, and green completed rows." data-alt="1VocaList checklist screen with completed/total progress bar and grouped item rows.">
+                                <span class="mark" aria-hidden="true">3</span>
+                                <div><h3>Focused list view</h3><p>Displays completed/total progress, priority items at the top, welcome-style 30 pt letter chips, and soft green completed rows.</p></div>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="screen-card" aria-pressed="false" data-img="./HelpfulTipsSheet.png" data-variant="tips" data-caption="Helpful Tips sheet with spoken stop commands and practical details." data-alt="1VocaList Helpful Tips sheet listing the six core features and stop phrases.">
+                                <span class="mark" aria-hidden="true">4</span>
+                                <div><h3>Helpful Tips sheet</h3><p>Opened from the item field's link, pairing the six core capabilities with exact details and spoken stop commands.</p></div>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="screen-card" aria-pressed="false" data-img="./vocalistimage.png" data-variant="settings" data-caption="Voice entry, priority scheduling, and Settings in one native flow." data-alt="1VocaList app overview showing voice dictation and grouped settings.">
+                                <span class="mark" aria-hidden="true">5</span>
+                                <div><h3>Voice, priorities &amp; Settings</h3><p>Hands-free listening pill, Set Priority sheet, Auto/Light/Dark appearance, live permission statuses, and legal disclosures.</p></div>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section" id="how" aria-labelledby="howTitle">
+                <div class="section-head">
+                    <p class="eyebrow">How it works</p>
+                    <h2 id="howTitle">Four steps, <span>then you're moving.</span></h2>
+                </div>
+                <ol class="steps">
+                    <li class="step"><h3>Start 1VocaList</h3><p>Tap Get Started on a fresh install to create the single list; later launches reopen it directly.</p></li>
+                    <li class="step"><h3>Type or speak items</h3><p>Press return to add, or enable voice and pause between items. Say a stop phrase like "done" to finish.</p></li>
+                    <li class="step"><h3>Set priorities</h3><p>Long-press a row to pick a date and optional time. Local notifications schedule up to 60 soonest items.</p></li>
+                    <li class="step"><h3>Check off &amp; clean up</h3><p>Tap the circle to complete, Undo a single delete within 4 seconds, or confirm Clear All Completed.</p></li>
+                </ol>
+            </section>
+
+            <section class="section" id="care" aria-labelledby="careTitle">
+                <div class="section-head">
+                    <p class="eyebrow">Care in the details</p>
+                    <h2 id="careTitle">Guarded writes and <span>honest state.</span></h2>
+                    <p>Built with @MainActor stores, atomic writes, schedule tokens, and explicit rollback so failures are never silent.</p>
+                    <p class="tap-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 014 0v6M13 11V9a2 2 0 014 0v2M17 11v-1a2 2 0 014 0v5a7 7 0 01-7 7h-1.5a7 7 0 01-5.6-2.8L4 15a2 2 0 013-2.5l2 2"/></svg><span>Tap any card below to find out more about it.</span></p>
+                </div>
+                <div class="honest-grid">
+                    <article class="feature">
+                        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></span>
+                        <div>
+                            <h3>Standing save-error banner</h3>
+                            <p>Every failed write sets VocaListDataStore.saveErrorMessage and surfaces a standing banner with Dismiss until a later save succeeds.</p>
+                            <p class="quote">Could not save. Your last change may be lost.</p>
                         </div>
-                        <figcaption class="art-caption" id="screenCaption">A friendly introduction to getting started with 1VocaList.</figcaption>
-                    </figure>
-
-                    <div class="screen-list" aria-label="Choose an app screen">
-                        <button class="screen-card" type="button" data-screen-image="./Welcome.png" data-screen-alt="Welcome screen of the 1VocaList app" data-screen-caption="A friendly introduction to getting started with 1VocaList." aria-pressed="true">
-                            <h3>Welcome</h3>
-                            <p>Meet a simpler way to manage everyday lists, with a clear introduction to the app.</p>
-                        </button>
-                        <button class="screen-card" type="button" data-screen-image="./EmptyView.png" data-screen-alt="Empty view screen of the 1VocaList app" data-screen-caption="A calm empty state with a clear next step for creating your first list." aria-pressed="false">
-                            <h3>Start with a clean slate</h3>
-                            <p>The empty view gives new users a calm, uncluttered starting point and an obvious next step.</p>
-                        </button>
-                        <button class="screen-card" type="button" data-screen-image="./OneScreen.png" data-screen-alt="List screen of the 1VocaList app" data-screen-caption="Keep items organized and progress easy to see in one focused list." aria-pressed="false">
-                            <h3>Everything in one screen</h3>
-                            <p>Keep items together, check off what’s done, and see your progress at a glance.</p>
-                        </button>
-                        <button class="screen-card" type="button" data-screen-image="./HelpfulTipsSheet.png" data-screen-alt="Helpful tips sheet in the 1VocaList app" data-screen-caption="Helpful tips make the app’s features easy to discover." aria-pressed="false">
-                            <h3>Helpful tips</h3>
-                            <p>A quick guide makes useful gestures and features easy to discover whenever you need them.</p>
-                        </button>
-                    </div>
+                    </article>
+                    <article class="feature">
+                        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+                        <div>
+                            <h3>Safe rollback &amp; quarantine</h3>
+                            <p>Failed adds roll back the item; failed completion saves restore both the flag and timestamp before touching reminders. Unreadable JSON files are quarantined.</p>
+                            <p class="quote">VocaListData.unreadable-&lt;timestamp&gt;.json</p>
+                        </div>
+                    </article>
+                    <article class="feature">
+                        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/></svg></span>
+                        <div>
+                            <h3>Token-guarded reminders</h3>
+                            <p>Per-item schedule tokens prevent late async calls from recreating cancelled reminders, and returning within ~10 s re-arms pending close nudges.</p>
+                        </div>
+                    </article>
+                    <article class="feature">
+                        <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0014 0v-2"/></svg></span>
+                        <div>
+                            <h3>Session-safe voice loop</h3>
+                            <p>Monotonic session IDs, audio-session release on stop/pause, 3-failure on-device fallback, and whole-utterance stop matching protect hands-free entry.</p>
+                        </div>
+                    </article>
                 </div>
             </section>
 
-            <!-- BUILT WITH -->
-            <section class="section" id="built-with" aria-labelledby="technologyTitle">
+            <section class="section" id="privacy" aria-labelledby="privacyTitle">
                 <div class="section-head">
-                    <p class="eyebrow">Built With</p>
-                    <h2 id="technologyTitle">Pure SwiftUI. <span>Zero third-party packages.</span></h2>
-                    <p>A single-target SwiftUI app using a lightweight MVVM structure, native system colours, and Apple frameworks end to end.</p>
-                </div>
-
-                <ul class="tech-tags" aria-label="Technologies used">
-                    <li>Swift</li>
-                    <li>SwiftUI</li>
-                    <li>CloudKit</li>
-                    <li>Speech</li>
-                    <li>AVFoundation</li>
-                    <li>Combine</li>
-                    <li>UIKit</li>
-                </ul>
-
-                <div class="tech-grid">
-                    <div class="tech-item">
-                        <h3>Platforms</h3>
-                        <p>iPhone and iPad (iOS / iPadOS 16.0+)</p>
-                    </div>
-                    <div class="tech-item">
-                        <h3>Architecture</h3>
-                        <p>MVVM with one @MainActor observable data store</p>
-                    </div>
-                    <div class="tech-item">
-                        <h3>Sync &amp; Sharing</h3>
-                        <p>Custom CloudKit zone with invite-only shares</p>
-                    </div>
-                    <div class="tech-item">
-                        <h3>Voice Pipeline</h3>
-                        <p>AVAudioEngine and SFSpeechRecognizer with a custom spoken-item parser</p>
-                    </div>
-                    <div class="tech-item">
-                        <h3>Local Storage</h3>
-                        <p>JSON file in the app’s documents directory</p>
-                    </div>
-                    <div class="tech-item">
-                        <h3>Language</h3>
-                        <p>English UI; speech recognition follows the device locale</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- INLINE PRIVACY POLICY (Always visible in main page flow) -->
-            <section class="section" id="privacy-policy" aria-labelledby="privacyTitle">
-                <div class="section-head">
-                    <p class="eyebrow">Privacy Policy</p>
-                    <h2 id="privacyTitle">Your data, <span>your choice.</span></h2>
-                    <p>Complete policy displayed directly in the document—no popup, separate page, or hidden terms.</p>
+                    <p class="eyebrow">Privacy and data</p>
+                    <h2 id="privacyTitle">Your list stays <span>on your iPhone.</span></h2>
+                    <p>Mirrors the in-app Privacy Policy in Settings &rarr; Legal and PrivacyInfo.xcprivacy.</p>
                 </div>
 
                 <div class="card privacy">
-                    <div class="privacy-header-row">
-                        <span class="badge">No servers &middot; No accounts &middot; No ads or tracking</span>
-                        <span class="effective-date">Effective Date: December 8, 2026</span>
-                    </div>
-
-                    <div class="privacy-intro">
-                        <p>Your privacy is important. This policy summarizes how 1VocaList handles your information.</p>
-                        <p>1VocaList has no developer servers, accounts, analytics, ads, tracking, or third-party SDKs. The developer does not receive your data.</p>
-                    </div>
+                    <span class="badge">No account &middot; No server &middot; No tracking</span>
 
                     <div class="privacy-list">
                         <div class="p-item">
-                            <h3>Information Stored by the App</h3>
-                            <p>The app stores the following:</p>
-                            <ol>
-                                <li>List names and creation dates</li>
-                                <li>Item names and quantities</li>
-                                <li>Item completion status and timestamps</li>
-                                <li>The display name of whoever last completed an item</li>
-                                <li>Total and completed item counts</li>
-                            </ol>
+                            <h3>Local JSON persistence</h3>
+                            <p>Lists, items, completion timestamps, and priority dates/times are saved atomically to <strong>VocaListData.json</strong> in the app's Documents directory. Preferences (appearance, reminder toggle, voice state, voice-added IDs) live in UserDefaults.</p>
                         </div>
 
                         <div class="p-item">
-                            <h3>Storage and iCloud</h3>
-                            <p>Your lists are saved on your device in a JSON file within the app’s documents directory and in your own private iCloud account (CloudKit) so they sync across your devices. The developer cannot read them. If iCloud is unavailable, the app works locally.</p>
+                            <h3>No cloud sync, ads, or analytics</h3>
+                            <ul>
+                                <li>1VocaList does not use CloudKit sync, shared lists, developer servers, ad SDKs, or third-party analytics.</li>
+                                <li>PrivacyInfo.xcprivacy declares no tracking and no collected data, covering UserDefaults and file-timestamp APIs.</li>
+                                <li>Device and iCloud backups follow your Apple Account settings.</li>
+                            </ul>
                         </div>
 
                         <div class="p-item">
-                            <h3>Voice</h3>
-                            <p>While the microphone is on, audio is passed to Apple’s Speech Recognition, which may process it on-device or on Apple’s servers depending on your device and language. 1VocaList never saves audio, and only the items you confirm on the review sheet are stored.</p>
+                            <h3>Voice &amp; speech processing</h3>
+                            <p>Audio is captured via AVAudioEngine and passed to Apple's SFSpeechRecognizer (with on-device fallback after repeated failures). 1VocaList does not save audio recordings.</p>
                         </div>
 
                         <div class="p-item">
-                            <h3>Sharing</h3>
-                            <p>Shared lists, including display names on items, are visible to the people you invite. Your display name defaults to your device name, so change it during onboarding if it contains your real name and you plan to share lists.</p>
+                            <h3>Priority reminders (local only)</h3>
+                            <p>Notifications are scheduled locally via UserNotifications with no push service. Depending on lock screen settings, item and list names may appear on the lock screen.</p>
                         </div>
 
                         <div class="p-item">
-                            <h3>Ratings and Feedback</h3>
-                            <p>Ratings and comments you enter stay on your device and are never uploaded.</p>
-                        </div>
-
-                        <div class="p-item">
-                            <h3>Your Control Over Your Data</h3>
-                            <p>You have full control over your data: add or delete items and lists at any time, or use Clear All Data in Settings to remove lists from the device. Lists still in iCloud sync back until deleted individually.</p>
-                        </div>
-
-                        <div class="p-item">
-                            <h3>Contact</h3>
-                            <p>Questions? Contact <a href="mailto:varun1329@icloud.com">varun1329@icloud.com</a>.</p>
+                            <h3>Feedback &amp; control</h3>
+                            <p>Clear All Data empties the list while keeping one empty list and cancelling reminders. In-app feedback is not stored by the app; questions can go to <a href="mailto:varun1329@icloud.com">varun1329@icloud.com</a>.</p>
                         </div>
                     </div>
-
-                    <p class="policy-note">Your lists stay on your device and in your iCloud.</p>
                 </div>
             </section>
 
-            <!-- CLOSING BANNER -->
-            <section class="closing" aria-label="Download 1VocaList">
+            <section class="section" id="faq" aria-labelledby="faqTitle">
+                <div class="section-head">
+                    <p class="eyebrow">Questions</p>
+                    <h2 id="faqTitle">Short answers <span>to the usual asks.</span></h2>
+                </div>
+
+                <div class="faq">
+                    <details>
+                        <summary>Does 1VocaList sync across devices with iCloud?</summary>
+                        <p>No. Version 1.0 runs in single-list mode with local JSON storage on your iPhone (device/iCloud backups still follow your Apple Account settings).</p>
+                    </details>
+                    <details>
+                        <summary>Which spoken phrases stop hands-free voice entry?</summary>
+                        <p>Whole-utterance matches for done, stop, finish, finished, thats all, im done, all done, stop listening, and end voice input stop listening without adding an item.</p>
+                    </details>
+                    <details>
+                        <summary>When does the one-time same-day close reminder fire?</summary>
+                        <p>When an uncompleted item has a priority for today at or after 9:00 AM (and for timed items, scheduled for 9:00 AM or later), leaving the app schedules a one-time reminder ~10 seconds later.</p>
+                    </details>
+                    <details>
+                        <summary>How many priority reminders can be pending at once?</summary>
+                        <p>1VocaList schedules up to 60 calendar reminders (soonest first) to stay safely within iOS's 64-pending-notification limit.</p>
+                    </details>
+                    <details>
+                        <summary>Does tapping a row check it off?</summary>
+                        <p>No. Completion is toggled only by the trailing circle/checkmark control so scrolling or long-pressing for Set Priority never causes accidental check-offs.</p>
+                    </details>
+                    <details>
+                        <summary>Why is there no search bar?</summary>
+                        <p>The bottom search bar was removed before version 1.0 so every item remains visible in one focused checklist.</p>
+                    </details>
+                </div>
+            </section>
+
+            <section class="closing" aria-label="Release summary">
                 <div class="closing-card">
                     <div>
-                        <p class="eyebrow">Version 1.0 (Build 1.0)</p>
+                        <p class="eyebrow">Version 1.0 &middot; Build 1.0</p>
                         <h2>One focused checklist. Zero clutter.</h2>
-                        <p>Available now on the App Store for iPhone and iPad.</p>
+                        <p>Native iOS 26+ SwiftUI, local JSON storage, and 50 unit tests plus UI verification.</p>
                     </div>
-                    <a href="https://apple.co/4sMzuw9" class="store-link">
-                        <picture id="closingStorePicture">
-                            <source id="closingStoreDark" srcset="./black.svg" media="(prefers-color-scheme: dark)">
-                            <img id="closingStoreImg" src="./white.svg" alt="Download 1VocaList on the App Store" decoding="async">
-                        </picture>
-                    </a>
+                    <a class="btn" href="#top">Back to overview</a>
                 </div>
             </section>
         </div>
     </main>
 
-    <!-- FLOATING BACK TO TOP BUTTON -->
     <a class="to-top" href="#top" aria-label="Back to the top of this page">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M6 11l6-6 6 6"/>
-        </svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M6 11l6-6 6 6"/></svg>
         <span>Top</span>
     </a>
 
-    <!-- FOOTER (Clean attribution & contact, no duplicate back-to-top link) -->
     <footer class="site-footer">
         <div class="wrap footer-in">
             <p>&copy; 2026 Varun Patel &middot; Independent iOS Developer</p>
-            <p>Contact &middot; <a href="mailto:varun1329@icloud.com">varun1329@icloud.com</a></p>
+            <p><a href="mailto:varun1329@icloud.com">varun1329@icloud.com</a></p>
         </div>
     </footer>
 
-    <!-- MOBILE FEATURE POP-UP MODAL -->
     <div class="modal" id="featureModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
         <div class="modal-panel">
-            <button class="modal-close" type="button" aria-label="Close">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-            </button>
+            <button class="modal-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
             <div class="modal-icon" id="modalIcon" aria-hidden="true"></div>
             <h3 class="modal-title" id="modalTitle"></h3>
             <p class="modal-text" id="modalText"></p>
+            <p class="quote modal-quote" id="modalQuote" hidden></p>
             <p class="modal-hint">Tap the cross or anywhere outside to close</p>
         </div>
     </div>
 
     <script>
-        /* 1. AppAppearance Switcher (Auto / Light / Dark) syncing CSS + badge assets */
+        /* AppAppearance switcher (Auto / Light / Dark) */
         (function () {
             var root = document.documentElement;
             var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-theme-choice]'));
-            var storeSrc = document.getElementById('storeBadgeDark');
-            var storeImg = document.getElementById('storeBadgeImg');
-            var closingSrc = document.getElementById('closingStoreDark');
-            var closingImg = document.getElementById('closingStoreImg');
-
-            function syncAssets(mode) {
-                if (mode === 'dark') {
-                    if (storeSrc) storeSrc.setAttribute('media', 'all');
-                    if (storeImg) storeImg.setAttribute('src', './black.svg');
-                    if (closingSrc) closingSrc.setAttribute('media', 'all');
-                    if (closingImg) closingImg.setAttribute('src', './black.svg');
-                } else if (mode === 'light') {
-                    if (storeSrc) storeSrc.setAttribute('media', 'not all');
-                    if (storeImg) storeImg.setAttribute('src', './white.svg');
-                    if (closingSrc) closingSrc.setAttribute('media', 'not all');
-                    if (closingImg) closingImg.setAttribute('src', './white.svg');
-                } else {
-                    if (storeSrc) storeSrc.setAttribute('media', '(prefers-color-scheme: dark)');
-                    if (storeImg) storeImg.setAttribute('src', './white.svg');
-                    if (closingSrc) closingSrc.setAttribute('media', '(prefers-color-scheme: dark)');
-                    if (closingImg) closingImg.setAttribute('src', './white.svg');
-                }
-            }
+            if (!buttons.length) return;
 
             function applyAppearance(mode) {
                 if (mode === 'light' || mode === 'dark') {
@@ -1649,7 +1050,6 @@ ASSETS (same directory)
                 buttons.forEach(function (btn) {
                     btn.setAttribute('aria-pressed', btn.getAttribute('data-theme-choice') === mode ? 'true' : 'false');
                 });
-                syncAssets(mode);
             }
 
             buttons.forEach(function (btn) {
@@ -1661,33 +1061,43 @@ ASSETS (same directory)
     </script>
 
     <script>
-        /* 2. Select a screen card to update the phone preview */
+        /* Fallback mockups when local image files are unavailable in preview */
         (function () {
-            var preview = document.getElementById('screenPreview');
-            var caption = document.getElementById('screenCaption');
-            var cards = Array.prototype.slice.call(document.querySelectorAll('.screen-card'));
-
-            cards.forEach(function (card) {
-                card.addEventListener('click', function () {
-                    preview.setAttribute('src', card.getAttribute('data-screen-image'));
-                    preview.setAttribute('alt', card.getAttribute('data-screen-alt'));
-                    caption.textContent = card.getAttribute('data-screen-caption');
-                    cards.forEach(function (item) {
-                        item.setAttribute('aria-pressed', item === card ? 'true' : 'false');
-                    });
+            var brandMark = document.getElementById('brandMark');
+            var brandImg = brandMark ? brandMark.querySelector('img') : null;
+            if (brandMark && brandImg) {
+                brandImg.addEventListener('error', function () {
+                    brandMark.setAttribute('data-fallback', 'true');
                 });
+                if (brandImg.complete && brandImg.naturalWidth === 0) {
+                    brandMark.setAttribute('data-fallback', 'true');
+                }
+            }
+
+            document.querySelectorAll('.phone-screen').forEach(function (box) {
+                var img = box.querySelector('img');
+                if (!img) return;
+                function markFallback() { box.classList.add('is-fallback'); }
+                function clearFallback() { box.classList.remove('is-fallback'); }
+                img.addEventListener('error', markFallback);
+                img.addEventListener('load', function () {
+                    if (img.naturalWidth === 0) markFallback();
+                    else clearFallback();
+                });
+                if (img.complete && img.naturalWidth === 0) markFallback();
             });
         })();
     </script>
 
     <script>
-        /* 3. Mobile: tap a feature tile (.feature) to open an iOS material pop-up */
+        /* Mobile: tap a feature or detail card (.feature) to open a pop-up with its full details */
         (function () {
             var mq = window.matchMedia('(max-width: 48rem)');
             var modal = document.getElementById('featureModal');
             var iconBox = document.getElementById('modalIcon');
             var titleEl = document.getElementById('modalTitle');
             var textEl = document.getElementById('modalText');
+            var quoteEl = document.getElementById('modalQuote');
             var closeBtn = modal.querySelector('.modal-close');
             var lastTile = null;
 
@@ -1699,14 +1109,21 @@ ASSETS (same directory)
                 iconBox.style.setProperty('--m-color', cs.getPropertyValue('--feature-color'));
                 iconBox.style.setProperty('--m-bg', cs.getPropertyValue('--feature-bg'));
                 titleEl.textContent = tile.querySelector('h3').textContent;
-                var bodyP = tile.querySelector('p');
-                textEl.innerHTML = bodyP ? bodyP.innerHTML : '';
+                var bodyP = tile.querySelector('p:not(.quote)');
+                textEl.textContent = bodyP ? bodyP.textContent : '';
+                var quoteP = tile.querySelector('p.quote');
+                if (quoteP) {
+                    quoteEl.textContent = quoteP.textContent;
+                    quoteEl.hidden = false;
+                } else {
+                    quoteEl.textContent = '';
+                    quoteEl.hidden = true;
+                }
                 lastTile = tile;
                 modal.hidden = false;
                 document.body.classList.add('modal-open');
                 closeBtn.focus();
             }
-
             function closeModal() {
                 if (modal.hidden) return;
                 modal.hidden = true;
@@ -1720,17 +1137,60 @@ ASSETS (same directory)
                 t.setAttribute('aria-haspopup', 'dialog');
                 t.addEventListener('click', function () { if (mq.matches) openModal(t); });
                 t.addEventListener('keydown', function (e) {
-                    if (mq.matches && (e.key === 'Enter' || e.key === ' ')) {
-                        e.preventDefault();
-                        openModal(t);
-                    }
+                    if (mq.matches && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openModal(t); }
                 });
             });
-
             closeBtn.addEventListener('click', closeModal);
             modal.addEventListener('click', function (e) { if (!e.target.closest('.modal-panel')) closeModal(); });
             document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
             if (mq.addEventListener) mq.addEventListener('change', function () { if (!mq.matches) closeModal(); });
+        })();
+    </script>
+
+    <script>
+        /* Interactive screen switcher for #screens */
+        (function () {
+            var cards = Array.prototype.slice.call(document.querySelectorAll('.screens-list .screen-card'));
+            var box = document.getElementById('screenPreviewBox');
+            var img = document.getElementById('screenPreviewImg');
+            var caption = document.getElementById('screenPreviewCaption');
+            if (!cards.length || !img || !caption) return;
+
+            var switchTimer = null;
+
+            function selectScreen(card) {
+                var nextSrc = card.getAttribute('data-img');
+                var nextAlt = card.getAttribute('data-alt') || '';
+                var nextCaption = card.getAttribute('data-caption') || '';
+                var nextVariant = card.getAttribute('data-variant') || 'list';
+
+                cards.forEach(function (btn) {
+                    btn.setAttribute('aria-pressed', btn === card ? 'true' : 'false');
+                });
+
+                caption.textContent = nextCaption;
+                img.alt = nextAlt;
+                if (box) box.setAttribute('data-mock-variant', nextVariant);
+
+                if (!nextSrc || img.getAttribute('src') === nextSrc) return;
+
+                clearTimeout(switchTimer);
+                img.classList.add('is-switching');
+                switchTimer = setTimeout(function () {
+                    img.setAttribute('src', nextSrc);
+                    img.classList.remove('is-switching');
+                }, 90);
+            }
+
+            cards.forEach(function (card) {
+                card.addEventListener('click', function () { selectScreen(card); });
+                card.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        selectScreen(card);
+                    }
+                });
+            });
         })();
     </script>
 </body>
