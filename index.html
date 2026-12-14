@@ -3,21 +3,22 @@
 <head>
 <!--
 ==============================================================================
-PROJECT : 1VocaList — Independent iOS Developer App Website (Preview)
+PROJECT : 1VocaList — Independent iOS Developer App Website
 FILE    : index.html  (single file: HTML + CSS + vanilla JS, no build step)
 AUTHOR  : Varun Patel (varun1329@icloud.com)
 
 LAYOUT & BEHAVIOR
-  Matches the Trips-Manager layout structure, responsive breakpoints,
-  swipeable mobile nav pills, side-by-side screen switcher, and mobile
-  tap-to-open card modal.
+  Responsive layout with sticky header, swipeable mobile pill nav, split
+  hero, stats strip, 2-column mobile feature/detail tiles with tap-to-open
+  modal, 4-card interactive #screens switcher with fallback mockups, linear
+  privacy card, 8-item Q&A accordion, and back-to-top control.
 
 THEME & DATA
-  Preserves 1VocaList's native iOS Light / Dark theme tokens and
-  1VocaList v1.0 (build 1.0) documentation facts: iPhone only, iOS 26.0+,
-  single-list mode, local JSON persistence (VocaListData.json), 60-reminder
-  cap, plural-aware duplicates, 4s Undo, save-error banner, and no CloudKit
-  sync or tracking.
+  Pure system-driven Light/Dark appearance via @media (prefers-color-scheme: dark)
+  and 1VocaList v1.0 (build 1.0, bundle ID VP.VocaList) facts: iPhone only,
+  iOS 26.0+, single-list mode, local JSON persistence (VocaListData.json),
+  60-reminder cap, plural-aware duplicates, 4s Undo, save-error banner, and
+  no CloudKit sync or tracking.
 ==============================================================================
 -->
     <meta charset="UTF-8">
@@ -30,7 +31,7 @@ THEME & DATA
     <title>1VocaList — Focused Checklist for iPhone</title>
     <link rel="icon" href="./18.png" type="image/png">
     <style>
-        /* 1. TOKENS - 1VocaList Light / Dark theme */
+        /* 1. TOKENS - Pure system-driven Light / Dark theme */
         :root {
             color-scheme: light dark;
             --page: #f2f2f7;
@@ -56,7 +57,7 @@ THEME & DATA
         }
 
         @media (prefers-color-scheme: dark) {
-            :root:not([data-appearance="light"]) {
+            :root {
                 --page: #000000;
                 --card: rgba(28, 28, 30, 0.92);
                 --card-solid: #1c1c1e;
@@ -76,29 +77,6 @@ THEME & DATA
                 --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 18px 44px rgba(0, 0, 0, 0.45);
             }
         }
-
-        :root[data-appearance="dark"] {
-            color-scheme: dark;
-            --page: #000000;
-            --card: rgba(28, 28, 30, 0.92);
-            --card-solid: #1c1c1e;
-            --text: #ffffff;
-            --muted: rgba(235, 235, 245, 0.65);
-            --accent: #0a84ff;
-            --accent-strong: #409cff;
-            --accent-tint: rgba(10, 132, 255, 0.18);
-            --success: #30d158;
-            --success-tint: rgba(48, 209, 88, 0.16);
-            --warning: #ff9f0a;
-            --warning-tint: rgba(255, 159, 10, 0.16);
-            --surface-alt: rgba(118, 118, 128, 0.26);
-            --glow-accent: rgba(10, 132, 255, 0.14);
-            --glow-success: rgba(48, 209, 88, 0.10);
-            --border: rgba(84, 84, 88, 0.48);
-            --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 18px 44px rgba(0, 0, 0, 0.45);
-        }
-
-        :root[data-appearance="light"] { color-scheme: light; }
 
         /* 2. BASE */
         *, *::before, *::after { box-sizing: border-box; }
@@ -169,21 +147,6 @@ THEME & DATA
             transition: background-color 0.2s, color 0.2s;
         }
         .site-nav a:hover { color: var(--accent-strong); background: var(--accent-tint); }
-        .appearance-switch {
-            display: inline-flex; align-items: center; padding: 2px;
-            border-radius: 999px; border: 1px solid var(--border); background: var(--surface-alt);
-        }
-        .appearance-switch button {
-            appearance: none; -webkit-appearance: none;
-            min-height: 1.9rem; padding: 0.25rem 0.6rem;
-            border: 0; border-radius: 999px; background: transparent;
-            color: var(--muted); font: 600 0.74rem/1 var(--font); cursor: pointer;
-            transition: background-color 0.18s, color 0.18s;
-        }
-        .appearance-switch button[aria-pressed="true"] {
-            background: var(--card-solid); color: var(--text);
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
-        }
 
         /* 4. HERO */
         .hero {
@@ -220,7 +183,6 @@ THEME & DATA
             background: var(--card); color: var(--muted); font-size: 0.78rem; font-weight: 550;
         }
         .chips li::before { content: ""; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--accent); }
-        .hero-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-block-start: 1.7rem; }
         .btn {
             display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
             min-height: 3rem; padding: 0.65rem 1.3rem;
@@ -231,9 +193,7 @@ THEME & DATA
         }
         .btn:hover { background: var(--accent-strong); }
         .btn:active { transform: scale(0.97); }
-        .btn-ghost { background: var(--card); border-color: var(--border); color: var(--text); }
-        .btn-ghost:hover { background: var(--accent-tint); }
-        .release-note { margin-block-start: 0.9rem; color: var(--muted); font-size: 0.76rem; line-height: 1.5; }
+        .release-note { margin-block-start: 1.15rem; color: var(--muted); font-size: 0.76rem; line-height: 1.5; }
 
         .hero-visual { position: relative; display: grid; justify-items: center; gap: 0; min-width: 0; }
         .phone {
@@ -292,7 +252,7 @@ THEME & DATA
             background: var(--accent); color: #fff; text-align: center;
             font-size: 0.64rem; font-weight: 700;
         }
-        .art-caption { margin-block-start: 0.8rem; max-width: 18rem; color: var(--muted); font-size: 0.76rem; text-align: center; }
+        .art-caption { margin-block-start: 0.8rem; max-width: 19rem; color: var(--muted); font-size: 0.76rem; text-align: center; }
 
         /* 5. SECTIONS AND CARDS */
         .section { padding-block: clamp(2.25rem, 6vw, 5rem); border-block-start: 1px solid var(--border); scroll-margin-top: 5rem; }
@@ -472,7 +432,7 @@ THEME & DATA
         }
         .privacy a, .faq a { color: var(--accent-strong); font-weight: 600; text-decoration: underline; text-underline-offset: 0.18em; }
 
-        /* faq / q&a */
+        /* q&a */
         .faq { display: grid; gap: 0.6rem; max-width: 52rem; }
         .faq details { border: 1px solid var(--border); border-radius: 1rem; background: var(--card); overflow: hidden; }
         .faq summary {
@@ -544,7 +504,7 @@ THEME & DATA
             .brand-role { display: none; }
             .header-actions {
                 flex: 1 0 100%; order: 3;
-                justify-content: space-between;
+                justify-content: flex-start;
                 margin-inline: calc(var(--gutter) * -1);
                 padding: 0.1rem var(--gutter) 0.55rem;
                 overflow-x: auto; overscroll-behavior-x: contain;
@@ -561,8 +521,6 @@ THEME & DATA
             }
             html { scroll-padding-top: 8rem; }
             .section { scroll-margin-top: 7.5rem; }
-            .hero-actions { flex-direction: column; }
-            .hero-actions .btn { width: 100%; }
             .feature-grid, .steps, .honest-grid { gap: 0.65rem; }
 
             /* What it does & Care in the details: compact 2-column tiles; tap a tile for modal details */
@@ -648,7 +606,7 @@ THEME & DATA
         }
         @media print {
             body { background: #fff; color: #000; }
-            .site-header, .skip-link, .hero-visual, .hero-actions, .chips, .closing, .to-top { display: none; }
+            .site-header, .skip-link, .hero-visual, .chips, .closing, .to-top { display: none; }
             .section { padding-block: 1.2rem; }
             .card, .feature { box-shadow: none; break-inside: avoid; }
         }
@@ -660,7 +618,7 @@ THEME & DATA
 
     <header class="site-header">
         <div class="wrap header-in">
-            <a class="brand" href="#top" aria-label="1VocaList home">
+            <a class="brand" href="#top" aria-label="1VocaList top">
                 <span class="brand-mark" id="brandMark">
                     <img src="./18.png" alt="" width="44" height="44">
                     <svg class="brand-fallback-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -681,11 +639,6 @@ THEME & DATA
                     <a href="#privacy">Privacy</a>
                     <a href="#qa">Q&amp;A</a>
                 </nav>
-
-                <div class="appearance-switch" role="group" aria-label="Appearance">
-                    <button type="button" data-theme-choice="light" aria-pressed="false" title="Light appearance">Light</button>
-                    <button type="button" data-theme-choice="dark" aria-pressed="false" title="Dark appearance">Dark</button>
-                </div>
             </div>
         </div>
     </header>
@@ -704,10 +657,6 @@ THEME & DATA
                         <li>Stays on your iPhone</li>
                         <li>Lock screen reminders</li>
                     </ul>
-                    <div class="hero-actions">
-                        <a class="btn" href="#features">Explore features</a>
-                        <a class="btn btn-ghost" href="#privacy">Privacy &amp; storage</a>
-                    </div>
                     <p class="release-note">iPhone only &middot; iOS 26.0 or later &middot; 1.0 (build 1.0) &middot; Bundle ID VP.VocaList</p>
                 </div>
 
@@ -724,7 +673,7 @@ THEME & DATA
                             </div>
                         </div>
                     </div>
-                    <p class="art-caption">Grouped cards, live completion progress, priority items at the top, and hands-free voice entry.</p>
+                    <p class="art-caption">First launch opens Welcome.png; tapping Get Started creates 1VocaList.</p>
                 </div>
             </section>
 
@@ -784,7 +733,7 @@ THEME & DATA
                     </article>
                     <article class="feature">
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></span>
-                        <div><h3>Appearance &amp; permissions</h3><p>Switch between Light and Dark, inspect live Microphone, Speech, and Notification statuses, and manage local data.</p></div>
+                        <div><h3>Appearance &amp; permissions</h3><p>Follows system Light and Dark appearance, inspects live Microphone, Speech, and Notification statuses, and manages local data.</p></div>
                     </article>
                     <article class="feature">
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg></span>
@@ -1026,32 +975,6 @@ THEME & DATA
             <p class="modal-hint">Tap the cross or anywhere outside to close</p>
         </div>
     </div>
-
-    <script>
-        /* AppAppearance switcher (Light / Dark synced with system preference) */
-        (function () {
-            var root = document.documentElement;
-            var buttons = Array.prototype.slice.call(document.querySelectorAll('[data-theme-choice]'));
-            if (!buttons.length) return;
-
-            function applyAppearance(mode) {
-                var resolved = mode === 'dark' ? 'dark' : 'light';
-                root.setAttribute('data-appearance', resolved);
-                buttons.forEach(function (btn) {
-                    btn.setAttribute('aria-pressed', btn.getAttribute('data-theme-choice') === resolved ? 'true' : 'false');
-                });
-            }
-
-            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-            applyAppearance(prefersDark ? 'dark' : 'light');
-
-            buttons.forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    applyAppearance(btn.getAttribute('data-theme-choice'));
-                });
-            });
-        })();
-    </script>
 
     <script>
         /* Fallback mockups when local image files are unavailable in preview */
